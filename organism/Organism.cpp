@@ -22,13 +22,19 @@ namespace fen::fenworld::organism {
     }
 
     int Organism::getX() const {
-        return this->x;
+        return this->position.x;
     }
 
     int Organism::getY() const {
-        return this->y;
+        return this->position.y;
     }
 
-    Organism::Organism(int initiative, int strength, int x, int y, int age, World &world) : initiative(
-            initiative), strength(strength), x(x), y(y), age(age), world(world) {}
+    Organism::Organism(int initiative, int strength, XYCoords position, int age, World &world) : initiative(
+            initiative), strength(strength), position(position), age(age), world(world) {
+        world.registerOrganism(this);
+    }
+
+    const XYCoords &Organism::getPosition() const {
+        return position;
+    }
 }

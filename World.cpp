@@ -57,7 +57,7 @@ namespace fen::fenworld {
     }
 
     void World::log(const std::string &msg) {
-        std::cout << msg;
+        std::cout << msg << std::endl;
     }
 
     void World::registerOrganism(organism::Organism *org) {
