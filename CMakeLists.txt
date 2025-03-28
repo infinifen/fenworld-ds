@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.25)
+project(fenworld_cpp)
+
+set(CMAKE_CXX_STANDARD 20)
+
+add_executable(fenworld_cpp main.cpp organism/Organism.cpp organism/Organism.h World.cpp World.h XYCoords.cpp XYCoords.h)
