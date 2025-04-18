@@ -6,6 +6,7 @@
 #define FENWORLD_CPP_WORLD_H
 
 #include <functional>
+#include <set>
 #include <vector>
 
 #include "LogLevel.h"
@@ -23,8 +24,11 @@ namespace fen::fenworld {
 namespace fen::fenworld {
     class World {
         std::vector<organism::Organism *> organisms;
+        std::set<organism::Organism *> deadOrganisms;
         int width;
         int height;
+
+        void processDeadOrganisms();
 
     public:
         World(int width, int height, std::mt19937 rng);
@@ -53,7 +57,7 @@ namespace fen::fenworld {
 
         void registerOrganism(organism::Organism* org);
 
-        void kill(const organism::Organism & organism);
+        void kill(organism::Organism &organism);
 
         void findAndResolveCollision(organism::Organism * animal);
     };

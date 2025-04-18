@@ -1,0 +1,47 @@
+//
+// Created by fen on 18/04/25.
+//
+
+#ifndef WOLF_H
+#define WOLF_H
+#include "../Animal.h"
+
+
+namespace fen::fenworld::organism {
+    class Wolf final : Animal {
+    public:
+        Wolf() = delete;
+
+        Wolf(const XYCoords &position, int age, World &world);
+
+        std::string name() override;
+
+        std::string getSpecies() const override;
+
+        void draw() override;
+
+        Wolf *makeChild(XYCoords pos) override;
+    };
+
+    inline Wolf::Wolf(const XYCoords &position, int age, World &world)
+        : Animal(5, 9, position, age, world) {
+    }
+
+    inline std::string Wolf::name() {
+        return "Wolf";
+    }
+
+    inline std::string Wolf::getSpecies() const {
+        return "animal.wolf";
+    }
+
+    inline void Wolf::draw() {
+
+    }
+
+    inline Wolf *Wolf::makeChild(XYCoords pos) {
+        return new Wolf(pos, 0, world);
+    }
+}
+
+#endif //WOLF_H

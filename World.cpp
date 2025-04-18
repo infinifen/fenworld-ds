@@ -61,13 +61,27 @@ namespace fen::fenworld {
     }
 
     void World::doRound() {
+        log(LogLevel::DEBUG, "processing dead organisms");
+        processDeadOrganisms();
         log(LogLevel::INFO, "world: starting round");
         std::ranges::sort(organisms, organism::Organism::compareByMoveOrder);
         // copy the organism vector as the original can get changed during iteration due to new organisms being added
         auto organismsCopy = std::vector(organisms);
         for (auto organism : organismsCopy) {
+            if (deadOrganisms.contains(organism)) {
+                // this organism is already dead; don't do anything with it
+                log(LogLevel::DEBUG, "ignoring dead organism");
+                continue;
+            }
             organism->action();
         }
+    }
+
+    void World::processDeadOrganisms() {
+        for (auto organism : deadOrganisms) {
+            delete organism;
+        }
+        deadOrganisms.clear();
     }
 
     World::World(int width, int height, std::mt19937 rng) : width(width), height(height), rng(rng) {
@@ -82,8 +96,12 @@ namespace fen::fenworld {
         this->organisms.push_back(org);
     }
 
-    void World::kill(const organism::Organism &organism) {
-        log(LogLevel::DEBUG, "kill stub");
+    void World::kill(organism::Organism &organism) {
+        std::stringstream ss;
+        ss << "Killing " << organism.name() << " at " << organism.getPosition() << ", aged " << organism.getAge();
+        log(LogLevel::INFO, ss.str());
+        deadOrganisms.insert(&organism);
+        organisms.erase(std::ranges::find(organisms, &organism));
     }
 
     void World::findAndResolveCollision(organism::Organism *animal) {

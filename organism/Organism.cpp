@@ -47,7 +47,7 @@ namespace fen::fenworld::organism {
     }
 
     int Organism::compareByMoveOrder(const Organism *a, const Organism *b) {
-        return a->getInitiative() < b->getInitiative() || (a->getInitiative() == b->getInitiative() && a->getAge() < b->getAge());
+        return a->getInitiative() > b->getInitiative() || (a->getInitiative() == b->getInitiative() && a->getAge() > b->getAge());
     }
 
     void Organism::revertPosition() {
