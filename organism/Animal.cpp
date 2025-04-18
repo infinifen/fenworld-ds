@@ -4,6 +4,8 @@
 
 #include "Animal.h"
 
+#include <sstream>
+
 #include "../rngutil.h"
 
 namespace fen::fenworld::organism {
@@ -17,8 +19,14 @@ namespace fen::fenworld::organism {
             world.log(LogLevel::WARNING, "No move candidates found, not making a move this turn");
             return;
         }
-        moveTo(position);
-        world.resolveCollision(this);
+        auto newPosition = RngUtil::randomFromVec(moves, world.rng);
+
+        std::stringstream ss;
+        ss << name() << " moving to " << newPosition;
+        world.log(LogLevel::INFO, ss.str());
+
+        moveTo(newPosition);
+        world.findAndResolveCollision(this);
         Organism::action();
     }
 
@@ -34,11 +42,20 @@ namespace fen::fenworld::organism {
     void Animal::onCollide(Organism &attacker) {
         if (attacker.getSpecies() == getSpecies()) {
             attacker.revertPosition();
+            if (attacker.getAge() < 1 || getAge() < 1) {
+                world.log(LogLevel::INFO, "Parent is too young; no child will be spawned");
+                return;
+            }
+
             std::optional<XYCoords> childPosition = getPossibleChildSpace();
             if (!childPosition.has_value()) {
                 world.log(LogLevel::WARNING, "No suitable place for child spawn; no child will be spawned!");
                 return;
             }
+
+            std::stringstream ss;
+            ss << name() << " spawning child at " << childPosition.value();
+            world.log(LogLevel::INFO, ss.str());
 
             makeChild(childPosition.value());
         } else {

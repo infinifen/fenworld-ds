@@ -63,7 +63,9 @@ namespace fen::fenworld {
     void World::doRound() {
         log(LogLevel::INFO, "world: starting round");
         std::ranges::sort(organisms, organism::Organism::compareByMoveOrder);
-        for (auto organism : organisms) {
+        // copy the organism vector as the original can get changed during iteration due to new organisms being added
+        auto organismsCopy = std::vector(organisms);
+        for (auto organism : organismsCopy) {
             organism->action();
         }
     }
@@ -84,7 +86,7 @@ namespace fen::fenworld {
         log(LogLevel::DEBUG, "kill stub");
     }
 
-    void World::resolveCollision(organism::Organism *animal) {
+    void World::findAndResolveCollision(organism::Organism *animal) {
         auto defendingOrganism = findAt(animal->getPosition(), [&](auto o) { return o != animal; });
         if (defendingOrganism) {
             std::stringstream ss;

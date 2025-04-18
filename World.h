@@ -55,7 +55,7 @@ namespace fen::fenworld {
 
         void kill(const organism::Organism & organism);
 
-        void resolveCollision(organism::Organism * animal);
+        void findAndResolveCollision(organism::Organism * animal);
     };
 } // fenworld
 
