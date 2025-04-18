@@ -11,15 +11,25 @@
 namespace fen::fenworld {
 
     struct XYCoords {
+    private:
+        int _x;
+        int _y;
+
     public:
+        int x() const;
+
+        void setX(int x);
+
+        int y() const;
+
+        void setY(int y);
+
+        bool operator==(const XYCoords & xy) const = default;
+
         XYCoords(std::pair<int, int> pair1);
         XYCoords(std::pair<int, int> &&xy);
 
         XYCoords(int x, int y);
-
-
-        int x;
-        int y;
 
         operator std::pair<int, int>();
 
@@ -30,9 +40,9 @@ namespace fen::fenworld {
         void operator+=(XYCoords other);
         void operator-=(XYCoords other);
 
-        friend std::ostream& operator<<(std::ostream& os, XYCoords& xy);
     };
 
+    std::ostream& operator<<(std::ostream& os, const XYCoords& xy);
 }
 
 #endif //FENWORLD_CPP_XYCOORDS_H

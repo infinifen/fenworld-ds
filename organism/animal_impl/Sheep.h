@@ -1,0 +1,47 @@
+//
+// Created by fen on 18/04/25.
+//
+
+#ifndef SHEEP_H
+#define SHEEP_H
+#include "../Animal.h"
+
+
+namespace fen::fenworld::organism {
+    class Sheep final : Animal {
+    public:
+        Sheep() = delete;
+
+        Sheep(const XYCoords &position, int age, World &world);
+
+        std::string name() override;
+
+        std::string getSpecies() const override;
+
+        void draw() override;
+
+        Sheep *makeChild(XYCoords pos) override;
+    };
+
+    inline Sheep::Sheep(const XYCoords &position, int age, World &world)
+        : Animal(4, 4, position, age, world) {
+    }
+
+    inline std::string Sheep::name() {
+        return "Sheep";
+    }
+
+    inline std::string Sheep::getSpecies() const {
+        return "animal.sheep";
+    }
+
+    inline void Sheep::draw() {
+
+    }
+
+    inline Sheep *Sheep::makeChild(XYCoords pos) {
+        return new Sheep(pos, 0, world);
+    }
+}
+
+#endif //SHEEP_H

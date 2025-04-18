@@ -21,25 +21,34 @@ namespace fen::fenworld::organism {
         int initiative;
         int strength;
         XYCoords position;
-    public:
-        const XYCoords &getPosition() const;
 
     protected:
+        XYCoords returnPosition;
         int age;
-        ::fen::fenworld::World &world;
+        World &world;
+
     public:
         Organism(int initiative, int strength, XYCoords position, int age, World &world);
 
-        virtual const std::string name() = 0;
+        const XYCoords &getPosition() const;
+
+        virtual ~Organism() = default;
+
+        void revertPosition();
+
+        virtual std::string name() = 0;
+        virtual std::string getSpecies() const = 0;
 
         // todo: redo the parameter list once the world renderer situation is clear
         virtual void draw() = 0;
 
         void tickAge();
 
-        virtual void action() = 0;
+        virtual void action();
 
-        virtual void onCollide(World &world, Organism &organism) = 0;
+        virtual void onCollide(Organism &attacker);
+
+        virtual Organism *makeChild(XYCoords pos) = 0;
 
         virtual int getAge() const;
 
@@ -47,9 +56,13 @@ namespace fen::fenworld::organism {
 
         virtual int getStrength() const;
 
-        virtual int getX() const;
+        int getX() const;
 
-        virtual int getY() const;
+        int getY() const;
+
+        void moveTo(XYCoords position);
+
+        static int compareByMoveOrder(const Organism* a, const Organism* b);
     };
 
 }

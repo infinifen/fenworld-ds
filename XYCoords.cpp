@@ -6,32 +6,48 @@
 
 namespace fen::fenworld {
     XYCoords::operator std::pair<int, int>()  {
-        return {x, y};
+        return {_x, _y};
     }
 
     XYCoords XYCoords::operator+(XYCoords other) const {
-        return {this->x + other.x, this->y + other.y};
+        return {this->_x + other._x, this->_y + other._y};
     }
     XYCoords XYCoords::operator-(XYCoords other) const {
-        return {this->x - other.x, this->y - other.y};
+        return {this->_x - other._x, this->_y - other._y};
     }
 
-    XYCoords::XYCoords(std::pair<int, int> xy) : x(xy.first), y(xy.second) {}
-    XYCoords::XYCoords(std::pair<int, int>&& xy) : x(xy.first), y(xy.second) {}
-    XYCoords::XYCoords(int x, int y) : x(x), y(y) {}
+    int XYCoords::x() const {
+        return _x;
+    }
+
+    void XYCoords::setX(int x) {
+        this->_x = x;
+    }
+
+    int XYCoords::y() const {
+        return _y;
+    }
+
+    void XYCoords::setY(int y) {
+        this->_y = y;
+    }
+
+    XYCoords::XYCoords(std::pair<int, int> xy) : _x(xy.first), _y(xy.second) {}
+    XYCoords::XYCoords(std::pair<int, int>&& xy) : _x(xy.first), _y(xy.second) {}
+    XYCoords::XYCoords(int x, int y) : _x(x), _y(y) {}
 
     void XYCoords::operator-=(XYCoords other) {
-        this->x -= other.x;
-        this->y -= other.y;
+        this->_x -= other._x;
+        this->_y -= other._y;
     }
 
     void XYCoords::operator+=(XYCoords other) {
-        this->x += other.x;
-        this->y += other.y;
+        this->_x += other._x;
+        this->_y += other._y;
     }
 
-    std::ostream &operator<<(std::ostream &os, XYCoords &xy) {
-        os << "(" << xy.x << ", " << xy.y << ")";
+    std::ostream &operator<<(std::ostream &os, const XYCoords &xy) {
+        os << "(" << xy.x() << ", " << xy.y() << ")";
         return os;
     }
 

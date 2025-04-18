@@ -6,13 +6,21 @@
 #include <optional>
 #include <iostream>
 #include "World.h"
+
+#include <functional>
+#include <sstream>
+
+#include "LogLevel.h"
 #include "XYCoords.h"
 
 namespace fen::fenworld {
     std::optional<organism::Organism *> World::findAt(XYCoords xy) {
-        int x = xy.x, y = xy.y;
-        auto found = std::find_if(this->organisms.begin(), this->organisms.end(), [&](const organism::Organism *o) {
-            return o->getX() == x && o->getY() == y;
+        return findAt(xy, [&](auto _){return true;} );
+    }
+
+    std::optional<organism::Organism *> World::findAt(XYCoords xy, const std::function<bool(const organism::Organism*)>& pred) {
+        auto found = std::ranges::find_if(this->organisms, [&](const organism::Organism *o) {
+            return o->getPosition() == xy && pred(o);
         });
         return found == this->organisms.end() ? std::nullopt : std::make_optional<organism::Organism *>(*found);
     }
@@ -49,18 +57,40 @@ namespace fen::fenworld {
     }
 
     bool World::isSquareValid(XYCoords xy) const {
-        return xy.x >= 0 && xy.y >= 0 && xy.x < this->width && xy.y < this->height;
+        return xy.x() >= 0 && xy.y() >= 0 && xy.x() < this->width && xy.y() < this->height;
     }
 
-    World::World(int width, int height) : width(width), height(height) {
+    void World::doRound() {
+        log(LogLevel::INFO, "world: starting round");
+        std::ranges::sort(organisms, organism::Organism::compareByMoveOrder);
+        for (auto organism : organisms) {
+            organism->action();
+        }
+    }
+
+    World::World(int width, int height, std::mt19937 rng) : width(width), height(height), rng(rng) {
         this->organisms = std::vector<organism::Organism *>();
     }
 
-    void World::log(const std::string &msg) {
-        std::cout << msg << std::endl;
+    void World::log(LogLevel lvl, const std::string &msg) {
+        std::cout << "[" << lvl << "]  " << msg << std::endl;
     }
 
     void World::registerOrganism(organism::Organism *org) {
         this->organisms.push_back(org);
+    }
+
+    void World::kill(const organism::Organism &organism) {
+        log(LogLevel::DEBUG, "kill stub");
+    }
+
+    void World::resolveCollision(organism::Organism *animal) {
+        auto defendingOrganism = findAt(animal->getPosition(), [&](auto o) { return o != animal; });
+        if (defendingOrganism) {
+            std::stringstream ss;
+            ss << "Collision detected at " << animal->getPosition();
+            log(LogLevel::INFO, ss.str());
+            defendingOrganism.value()->onCollide(*animal);
+        }
     }
 }

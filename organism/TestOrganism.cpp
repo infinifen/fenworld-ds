@@ -5,17 +5,25 @@
 #include "TestOrganism.h"
 
 namespace fen::fenworld::organism {
-    const std::string TestOrganism::name() {
+    std::string TestOrganism::name() {
         return "le test organism";
+    }
+
+    std::string TestOrganism::getSpecies() const {
+        return "testOrganism";
+    }
+
+    Organism *TestOrganism::makeChild(XYCoords pos) {
+        throw;
     }
 
 
     void TestOrganism::action() {
-        world.log("test organism action");
+        world.log(LogLevel::DEBUG, "test organism action");
     }
 
-    void TestOrganism::onCollide(World &world, Organism &organism) {
-        world.log("test organism collision");
+    void TestOrganism::onCollide(Organism &attacker) {
+        world.log(LogLevel::DEBUG, "test organism collision");
     }
 
     void TestOrganism::draw() {
@@ -26,6 +34,6 @@ namespace fen::fenworld::organism {
                                                                                                              strength,
                                                                                                              position, age,
                                                                                                              world) {
-        world.log("test organism constructed woaw");
+        world.log(LogLevel::DEBUG, "test organism constructed woaw");
     }
 }

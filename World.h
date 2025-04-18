@@ -5,7 +5,10 @@
 #ifndef FENWORLD_CPP_WORLD_H
 #define FENWORLD_CPP_WORLD_H
 
+#include <functional>
 #include <vector>
+
+#include "LogLevel.h"
 
 namespace fen::fenworld {
     class World;
@@ -14,16 +17,19 @@ namespace fen::fenworld {
 #include "organism/Organism.h"
 #include "XYCoords.h"
 #include <optional>
+#include <random>
 
 
 namespace fen::fenworld {
     class World {
-    private:
         std::vector<organism::Organism *> organisms;
         int width;
         int height;
+
     public:
-        World(int width, int height);
+        World(int width, int height, std::mt19937 rng);
+
+        std::mt19937 rng;
 
         const std::vector<organism::Organism *> &getOrganisms() const;
 
@@ -33,6 +39,8 @@ namespace fen::fenworld {
 
         std::optional<organism::Organism *> findAt(XYCoords xy);
 
+        std::optional<organism::Organism *> findAt(XYCoords xy, const std::function<bool(const organism::Organism *)> &pred);
+
         std::vector<XYCoords> adjacentSquares(XYCoords coords) const;
 
         bool isSquareValid(XYCoords xy) const;
@@ -41,9 +49,13 @@ namespace fen::fenworld {
 
         void draw();
 
-        void log(const std::string& msg);
+        void log(LogLevel lvl, const std::string &msg);
 
         void registerOrganism(organism::Organism* org);
+
+        void kill(const organism::Organism & organism);
+
+        void resolveCollision(organism::Organism * animal);
     };
 } // fenworld
 

@@ -11,15 +11,20 @@ namespace fen::fenworld::organism {
     class TestOrganism : Organism {
     public:
         TestOrganism(int initiative, int strength, XYCoords position, int age, World &world);
+        std::string name() override;
+
+        std::string getSpecies() const override;
+
+        Organism *makeChild(XYCoords pos) override;
 
     private:
-        const std::string name() override;
 
         void draw() override;
 
         void action() override;
 
-        void onCollide(World &world, Organism &organism) override;
+        void onCollide(Organism &attacker) override;
+
     };
 }
 

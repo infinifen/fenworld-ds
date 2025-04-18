@@ -13,6 +13,18 @@ namespace fen::fenworld::organism {
         this->age++;
     }
 
+    void Organism::action() {
+        tickAge();
+    }
+
+    void Organism::onCollide(Organism &attacker) {
+        if (this->strength > attacker.getStrength()) {
+            world.kill(attacker);
+        } else {
+            world.kill(*this);
+        }
+    }
+
     int Organism::getInitiative() const {
         return this->initiative;
     }
@@ -22,15 +34,28 @@ namespace fen::fenworld::organism {
     }
 
     int Organism::getX() const {
-        return this->position.x;
+        return this->position.x();
     }
 
     int Organism::getY() const {
-        return this->position.y;
+        return this->position.y();
     }
 
-    Organism::Organism(int initiative, int strength, XYCoords position, int age, World &world) : initiative(
-            initiative), strength(strength), position(position), age(age), world(world) {
+    void Organism::moveTo(XYCoords position) {
+        this->returnPosition = position;
+        this->position = position;
+    }
+
+    int Organism::compareByMoveOrder(const Organism *a, const Organism *b) {
+        return a->getInitiative() < b->getInitiative() || (a->getInitiative() == b->getInitiative() && a->getAge() < b->getAge());
+    }
+
+    void Organism::revertPosition() {
+        this->position = this->returnPosition;
+    }
+
+    Organism::Organism(int initiative, int strength, XYCoords position, int age, World &world) : initiative(initiative),
+        strength(strength), position(position), returnPosition(position), age(age), world(world) {
         world.registerOrganism(this);
     }
 
