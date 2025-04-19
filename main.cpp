@@ -12,6 +12,7 @@ int main() {
     new organism::Sheep({0, 0}, 0, world);
     new organism::Sheep({0, 1}, 0, world);
     new organism::Wolf({0, 2}, 0, world);
+    new organism::Grass({5, 5}, 0, world);
     for (;;) {
         std::cin.ignore();
         world.doRound();
