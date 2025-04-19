@@ -3,6 +3,7 @@
 //
 
 #include "Organism.h"
+#include "../rngutil.h"
 
 namespace fen::fenworld::organism {
     int Organism::getAge() const {
@@ -33,6 +34,10 @@ namespace fen::fenworld::organism {
         return this->strength;
     }
 
+    void Organism::increaseStrength(int amount) {
+        strength += amount;
+    }
+
     int Organism::getX() const {
         return this->position.x();
     }
@@ -47,7 +52,20 @@ namespace fen::fenworld::organism {
     }
 
     int Organism::compareByMoveOrder(const Organism *a, const Organism *b) {
-        return a->getInitiative() > b->getInitiative() || (a->getInitiative() == b->getInitiative() && a->getAge() > b->getAge());
+        return a->getInitiative() > b->getInitiative() || (
+                   a->getInitiative() == b->getInitiative() && a->getAge() > b->getAge());
+    }
+
+
+    std::optional<XYCoords> Organism::getPossibleChildSpace() {
+        auto pos = world.adjacentSquares({getX(), getY()});
+        std::erase_if(pos, [&](auto& xy) {
+            return world.findAt(xy).has_value();
+        });
+        if (pos.empty()) {
+            return std::nullopt;
+        }
+        return RngUtil::randomFromVec(pos, world.rng);
     }
 
     void Organism::revertPosition() {

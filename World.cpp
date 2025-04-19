@@ -15,10 +15,11 @@
 
 namespace fen::fenworld {
     std::optional<organism::Organism *> World::findAt(XYCoords xy) {
-        return findAt(xy, [&](auto _){return true;} );
+        return findAt(xy, [&](auto _) { return true; });
     }
 
-    std::optional<organism::Organism *> World::findAt(XYCoords xy, const std::function<bool(const organism::Organism*)>& pred) {
+    std::optional<organism::Organism *> World::findAt(XYCoords xy,
+                                                      const std::function<bool(const organism::Organism *)> &pred) {
         auto found = std::ranges::find_if(this->organisms, [&](const organism::Organism *o) {
             return o->getPosition() == xy && pred(o);
         });
@@ -27,16 +28,16 @@ namespace fen::fenworld {
 
     std::vector<XYCoords> World::adjacentSquares(XYCoords coords) const {
         std::vector<XYCoords> candidates = {
-                {-1, -1},
-                {0,  -1},
-                {1,  -1},
-                {-1, 0},
-                {1,  0},
-                {-1, 1},
-                {0,  1},
-                {1,  1},
+            {-1, -1},
+            {0, -1},
+            {1, -1},
+            {-1, 0},
+            {1, 0},
+            {-1, 1},
+            {0, 1},
+            {1, 1},
         };
-        std::ranges::for_each(candidates, [&](XYCoords& xy) { xy += coords; });
+        std::ranges::for_each(candidates, [&](XYCoords &xy) { xy += coords; });
         // return std::ranges::views::filter(candidates, [&](auto a) {return true;});
         std::erase_if(candidates, [&](auto a) {
             return !this->isSquareValid(a);
@@ -67,7 +68,7 @@ namespace fen::fenworld {
         std::ranges::sort(organisms, organism::Organism::compareByMoveOrder);
         // copy the organism vector as the original can get changed during iteration due to new organisms being added
         auto organismsCopy = std::vector(organisms);
-        for (auto organism : organismsCopy) {
+        for (auto organism: organismsCopy) {
             if (deadOrganisms.contains(organism)) {
                 // this organism is already dead; don't do anything with it
                 log(LogLevel::DEBUG, "ignoring dead organism");
@@ -78,7 +79,7 @@ namespace fen::fenworld {
     }
 
     void World::processDeadOrganisms() {
-        for (auto organism : deadOrganisms) {
+        for (auto organism: deadOrganisms) {
             delete organism;
         }
         deadOrganisms.clear();
@@ -108,7 +109,8 @@ namespace fen::fenworld {
         auto defendingOrganism = findAt(animal->getPosition(), [&](auto o) { return o != animal; });
         if (defendingOrganism) {
             std::stringstream ss;
-            ss << "Collision detected at " << animal->getPosition();
+            ss << "Collision [atk: " << animal->name() << ", def: " << defendingOrganism.value()->name() <<
+                    "] detected at " << animal->getPosition();
             log(LogLevel::INFO, ss.str());
             defendingOrganism.value()->onCollide(*animal);
         }

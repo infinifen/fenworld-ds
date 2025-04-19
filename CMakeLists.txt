@@ -7,4 +7,7 @@ add_executable(fenworld_cpp main.cpp organism/Organism.cpp organism/Organism.h W
         rngutil.h
         LogLevel.cpp
         LogLevel.h
-        organism/animal_impl/Sheep.h)
+        organism/animal_impl/Sheep.h
+        organism/Plant.cpp
+        organism/Plant.h
+        organism/plant_impl/Grass.h)

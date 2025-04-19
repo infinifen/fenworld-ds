@@ -6,6 +6,7 @@
 #define FENWORLD_CPP_ORGANISM_H
 
 #include <string>
+#include <optional>
 
 namespace fen::fenworld::organism {
     class Organism;
@@ -21,11 +22,10 @@ namespace fen::fenworld::organism {
         int initiative;
         int strength;
         XYCoords position;
-
-    protected:
         XYCoords returnPosition;
         int age;
         World &world;
+        virtual std::optional<XYCoords> getPossibleChildSpace();
 
     public:
         Organism(int initiative, int strength, XYCoords position, int age, World &world);
@@ -55,6 +55,8 @@ namespace fen::fenworld::organism {
         virtual int getInitiative() const;
 
         virtual int getStrength() const;
+
+        virtual void increaseStrength(int amount);
 
         int getX() const;
 

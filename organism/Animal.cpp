@@ -22,21 +22,12 @@ namespace fen::fenworld::organism {
         auto newPosition = RngUtil::randomFromVec(moves, world.rng);
 
         std::stringstream ss;
-        ss << name() << " moving to " << newPosition;
+        ss << name() << " moving: " << getPosition() << " -> " << newPosition;
         world.log(LogLevel::INFO, ss.str());
 
         moveTo(newPosition);
         world.findAndResolveCollision(this);
         Organism::action();
-    }
-
-    std::optional<XYCoords> Animal::getPossibleChildSpace() {
-        auto pos = world.adjacentSquares({getX(), getY()});
-        std::erase_if(pos, [&](auto& xy) { return world.findAt(xy).has_value(); });
-        if (pos.empty()) {
-            return std::nullopt;
-        }
-        return RngUtil::randomFromVec(pos, world.rng);
     }
 
     void Animal::onCollide(Organism &attacker) {

@@ -7,7 +7,6 @@
 
 
 #include <vector>
-#include <optional>
 #include "../XYCoords.h"
 #include "Organism.h"
 
@@ -15,8 +14,6 @@ namespace fen::fenworld::organism {
     class Animal : public Organism {
     protected:
         virtual std::vector<XYCoords> getPotentialMoves();
-
-        void action() override;
 
     public:
         ~Animal() override = default;
@@ -26,9 +23,9 @@ namespace fen::fenworld::organism {
             : Organism(initiative, strength, position, age, world) {
         }
 
-        virtual std::optional<XYCoords> getPossibleChildSpace();
-
         void onCollide(Organism &attacker) override;
+
+        void action() override;
     };
 }
 

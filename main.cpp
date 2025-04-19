@@ -2,6 +2,7 @@
 #include "World.h"
 #include "organism/animal_impl/Sheep.h"
 #include "organism/animal_impl/Wolf.h"
+#include "organism/plant_impl/Grass.h"
 
 using namespace fen::fenworld;
 
