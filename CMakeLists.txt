@@ -10,4 +10,9 @@ add_executable(fenworld_cpp main.cpp organism/Organism.cpp organism/Organism.h W
         organism/animal_impl/Sheep.h
         organism/Plant.cpp
         organism/Plant.h
-        organism/plant_impl/Grass.h)
+        organism/plant_impl/Grass.h
+        organism/animal_impl/Fox.cpp
+        organism/animal_impl/Fox.h
+        organism/animal_impl/Turtle.cpp
+        organism/animal_impl/Turtle.h
+)

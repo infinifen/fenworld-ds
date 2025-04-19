@@ -1,6 +1,8 @@
 #include <iostream>
 #include "World.h"
+#include "organism/animal_impl/Fox.h"
 #include "organism/animal_impl/Sheep.h"
+#include "organism/animal_impl/Turtle.h"
 #include "organism/animal_impl/Wolf.h"
 #include "organism/plant_impl/Grass.h"
 
@@ -12,6 +14,17 @@ int main() {
     new organism::Sheep({0, 0}, 0, world);
     new organism::Sheep({0, 1}, 0, world);
     new organism::Wolf({0, 2}, 0, world);
+    new organism::Turtle({3, 3}, 0, world);
+    new organism::Turtle({3, 4}, 0, world);
+    new organism::Turtle({3, 5}, 0, world);
+    new organism::Turtle({4, 3}, 0, world);
+    new organism::Turtle({4, 5}, 0, world);
+    new organism::Turtle({5, 3}, 0, world);
+    new organism::Turtle({5, 4}, 0, world);
+    new organism::Turtle({5, 5}, 0, world);
+    new organism::Fox({4, 4}, 0, world);
+    new organism::Turtle({7, 7}, 0, world);
+    new organism::Turtle({8, 7}, 0, world);
     new organism::Grass({5, 5}, 0, world);
     for (;;) {
         std::cin.ignore();

@@ -74,6 +74,9 @@ namespace fen::fenworld {
                 log(LogLevel::DEBUG, "ignoring dead organism");
                 continue;
             }
+            std::stringstream ss;
+            ss << organism->name() << " at " << organism->getPosition() << " is acting now";
+            log(LogLevel::INFO, ss.str());
             organism->action();
         }
     }

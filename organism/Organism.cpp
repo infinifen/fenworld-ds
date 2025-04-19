@@ -47,7 +47,7 @@ namespace fen::fenworld::organism {
     }
 
     void Organism::moveTo(XYCoords position) {
-        this->returnPosition = position;
+        this->returnPosition = this->position;
         this->position = position;
     }
 
