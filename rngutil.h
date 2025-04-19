@@ -14,6 +14,11 @@ public:
         auto idx = std::uniform_int_distribution<>(0, vec.size() - 1)(rng);
         return vec[idx];
     }
+
+    template <typename RNG>
+    static bool roll(float chance, RNG& rng) {
+        return std::uniform_real_distribution<float>(0, 1)(rng) < chance;
+    }
 };
 
 #endif //RNGUTIL_H

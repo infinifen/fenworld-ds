@@ -1,5 +1,6 @@
 #include <iostream>
 #include "World.h"
+#include "organism/animal_impl/Antelope.h"
 #include "organism/animal_impl/Fox.h"
 #include "organism/animal_impl/Sheep.h"
 #include "organism/animal_impl/Turtle.h"
@@ -26,6 +27,7 @@ int main() {
     new organism::Turtle({7, 7}, 0, world);
     new organism::Turtle({8, 7}, 0, world);
     new organism::Grass({5, 5}, 0, world);
+    new organism::Antelope({5, 5}, 0, world);
     for (;;) {
         std::cin.ignore();
         world.doRound();

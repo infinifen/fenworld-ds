@@ -4,6 +4,8 @@
 
 #include "Turtle.h"
 
+#include "../../rngutil.h"
+
 namespace fen::fenworld::organism {
     Turtle::Turtle(const XYCoords &position, int age, World &world) : Animal(1, 2, position, age, world) {
     }
@@ -33,8 +35,7 @@ namespace fen::fenworld::organism {
     }
 
     std::vector<XYCoords> Turtle::getPotentialMoves() {
-        float roll = std::uniform_real_distribution<float>(0, 1)(world.rng);
-        if (roll < MOVE_PROBABILITY) {
+        if (RngUtil::roll(MOVE_PROBABILITY, world.rng)) {
             return Animal::getPotentialMoves();
         }
         world.log(LogLevel::INFO, "Turtle not moving this round.");

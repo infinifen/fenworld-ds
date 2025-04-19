@@ -15,4 +15,6 @@ add_executable(fenworld_cpp main.cpp organism/Organism.cpp organism/Organism.h W
         organism/animal_impl/Fox.h
         organism/animal_impl/Turtle.cpp
         organism/animal_impl/Turtle.h
+        organism/animal_impl/Antelope.cpp
+        organism/animal_impl/Antelope.h
 )

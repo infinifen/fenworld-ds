@@ -11,8 +11,7 @@
 
 namespace fen::fenworld::organism {
     void Plant::trySeed() {
-        float roll = std::uniform_real_distribution<float>(0, 1)(world.rng);
-        if (roll < seedProbability) {
+        if (RngUtil::roll(seedProbability, world.rng)) {
             seed();
         }
     }

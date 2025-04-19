@@ -21,9 +21,6 @@ namespace fen::fenworld::organism {
         }
         auto newPosition = RngUtil::randomFromVec(moves, world.rng);
 
-        std::stringstream ss;
-        ss << name() << " moving: " << getPosition() << " -> " << newPosition;
-        world.log(LogLevel::INFO, ss.str());
 
         moveTo(newPosition);
         world.findAndResolveCollision(this);

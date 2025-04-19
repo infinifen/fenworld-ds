@@ -3,6 +3,9 @@
 //
 
 #include "Organism.h"
+
+#include <sstream>
+
 #include "../rngutil.h"
 
 namespace fen::fenworld::organism {
@@ -47,6 +50,10 @@ namespace fen::fenworld::organism {
     }
 
     void Organism::moveTo(XYCoords position) {
+        std::stringstream ss;
+        ss << name() << " moving: " << getPosition() << " -> " << position;
+        world.log(LogLevel::INFO, ss.str());
+
         this->returnPosition = this->position;
         this->position = position;
     }
