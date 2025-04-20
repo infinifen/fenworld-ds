@@ -6,11 +6,11 @@
 
 namespace fen::fenworld::organism {
     int Human::getMinStrength() const {
-        return 5 + abilityCooldown;
+        return std::max(5, 5 + abilityCooldown);
     }
 
     Human::Human(const XYCoords &position, int age, World &world): Animal(4, 5, position, age, world),
-                                                                   abilityCooldown(0) {
+                                                                   abilityCooldown(-5) {
     }
 
     std::optional<XYCoords> Human::getPossibleChildSpace() {
@@ -56,12 +56,14 @@ namespace fen::fenworld::organism {
             displacement += {1, 0};
         }
         if (action & WorldAction::ABILITY) {
-            if (abilityCooldown == 0) {
+            if (abilityCooldown <= -5) {
                 world.log(LogLevel::INFO, "Using human ability: Magic Elixir");
                 abilityCooldown = MAX_ABILITY_COOLDOWN;
             } else {
                 world.log(LogLevel::WARNING, "Cannot use human ability; it's on cooldown");
             }
+        } else {
+            abilityCooldown--;
         }
         XYCoords newPos = position + displacement;
         if (!world.isSquareValid(newPos)) {
