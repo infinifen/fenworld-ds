@@ -14,6 +14,14 @@ namespace fen::fenworld {
         GO_RIGHT = 1 << 3,
         ABILITY = 1 << 4,
     };
+
+    inline bool operator&(WorldAction a, WorldAction b) {
+        return static_cast<int>(a) & static_cast<int>(b);
+    }
+
+    inline bool operator|(WorldAction a, WorldAction b) {
+        return static_cast<int>(a) | static_cast<int>(b);
+    }
 }
 
 #endif //WORLDACTION_H

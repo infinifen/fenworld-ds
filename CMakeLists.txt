@@ -22,4 +22,6 @@ add_executable(fenworld_cpp main.cpp organism/Organism.cpp organism/Organism.h W
         organism/plant_impl/Nightshade.h
         organism/plant_impl/Hogweed.h
         WorldAction.h
+        organism/animal_impl/Human.cpp
+        organism/animal_impl/Human.h
 )

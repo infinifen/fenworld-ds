@@ -1,0 +1,76 @@
+//
+// Created by fen on 21/04/25.
+//
+
+#include "Human.h"
+
+namespace fen::fenworld::organism {
+    int Human::getMinStrength() const {
+        return 5 + abilityCooldown;
+    }
+
+    Human::Human(const XYCoords &position, int age, World &world): Animal(4, 5, position, age, world),
+                                                                   abilityCooldown(0) {
+    }
+
+    std::optional<XYCoords> Human::getPossibleChildSpace() {
+        return std::nullopt;
+    }
+
+    std::vector<XYCoords> Human::getPotentialMoves() {
+        return {};
+    }
+
+    std::string Human::name() {
+        return getenv("USER");
+    }
+
+    std::string Human::getSpecies() const {
+        return "animal.human";
+    }
+
+    void Human::draw() {
+    }
+
+    int Human::getStrength() const {
+        return std::max(getMinStrength(), strength);
+    }
+
+    void Human::onCollide(Organism &attacker) {
+        // skip the animal-specific stuff (reproduction) entirely
+        Organism::onCollide(attacker);
+    }
+
+    void Human::action(WorldAction action) {
+        XYCoords displacement = {0, 0};
+        if (action & WorldAction::GO_DOWN) {
+            displacement += {0, 1};
+        }
+        if (action & WorldAction::GO_UP) {
+            displacement += {0, -1};
+        }
+        if (action & WorldAction::GO_LEFT) {
+            displacement += {-1, 0};
+        }
+        if (action & WorldAction::GO_RIGHT) {
+            displacement += {1, 0};
+        }
+        if (action & WorldAction::ABILITY) {
+            if (abilityCooldown == 0) {
+                world.log(LogLevel::INFO, "Using human ability: Magic Elixir");
+                abilityCooldown = MAX_ABILITY_COOLDOWN;
+            } else {
+                world.log(LogLevel::WARNING, "Cannot use human ability; it's on cooldown");
+            }
+        }
+        XYCoords newPos = position + displacement;
+        if (!world.isSquareValid(newPos)) {
+            world.log(LogLevel::WARNING,
+                      "Chosen human movement square is invalid. No movement will be performed this turn.");
+            return;
+        }
+        moveTo(newPos);
+        world.findAndResolveCollision(this);
+        Organism::action(action);
+    }
+}
