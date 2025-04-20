@@ -7,6 +7,7 @@
 
 namespace fen::fenworld {
     enum class WorldAction {
+        NONE = 0,
         GO_UP = 1 << 0,
         GO_DOWN = 1 << 1,
         GO_LEFT = 1 << 2,

@@ -36,7 +36,7 @@ int main() {
     new organism::Hogweed({6, 5}, 0, world);
     for (;;) {
         std::cin.ignore();
-        world.doRound();
+        world.doRound(WorldAction::NONE);
     }
 
     return 0;
