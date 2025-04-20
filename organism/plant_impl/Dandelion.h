@@ -23,7 +23,7 @@ namespace fen::fenworld::organism {
 
         Organism * makeChild(XYCoords pos) override;
 
-        void action() override;
+        void action(WorldAction action) override;
     };
 
     inline std::string Dandelion::name() {
@@ -41,10 +41,10 @@ namespace fen::fenworld::organism {
         return new Dandelion(pos, 0, world);
     }
 
-    inline void Dandelion::action() {
+    inline void Dandelion::action(WorldAction action) {
         trySeed();
         trySeed();
-        Plant::action(); // third attempt happens here
+        Plant::action(action); // third attempt happens here
     }
 }
 

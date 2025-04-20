@@ -44,7 +44,7 @@ namespace fen::fenworld::organism {
 
         void tickAge();
 
-        virtual void action();
+        virtual void action(WorldAction action);
 
         virtual void onCollide(Organism &attacker);
 

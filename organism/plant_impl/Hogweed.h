@@ -22,7 +22,7 @@ namespace fen::fenworld::organism {
 
         Hogweed() = delete;
 
-        void action() override;
+        void action(WorldAction action) override;
     };
 
     inline std::string Hogweed::name() {
@@ -33,7 +33,7 @@ namespace fen::fenworld::organism {
         return "plant.hogweed";
     }
 
-    inline void Hogweed::action() {
+    inline void Hogweed::action(WorldAction action) {
         for (auto xy: world.adjacentSquares(getPosition())) {
             auto organism = world.findAt(xy, [&](auto org) {
                 return org->getSpecies().starts_with("animal");
@@ -42,7 +42,7 @@ namespace fen::fenworld::organism {
                 world.kill(**organism);
             }
         }
-        Nightshade::action();
+        Nightshade::action(action);
     }
 }
 

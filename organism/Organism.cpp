@@ -17,7 +17,7 @@ namespace fen::fenworld::organism {
         this->age++;
     }
 
-    void Organism::action() {
+    void Organism::action(WorldAction action) {
         tickAge();
     }
 

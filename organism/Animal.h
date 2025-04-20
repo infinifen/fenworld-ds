@@ -25,7 +25,7 @@ namespace fen::fenworld::organism {
 
         void onCollide(Organism &attacker) override;
 
-        void action() override;
+        void action(WorldAction action) override;
     };
 }
 

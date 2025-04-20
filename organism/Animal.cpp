@@ -13,7 +13,7 @@ namespace fen::fenworld::organism {
         return world.adjacentSquares({this->getX(), this->getY()});
     }
 
-    void Animal::action() {
+    void Animal::action(WorldAction action) {
         auto moves = getPotentialMoves();
         if (moves.empty()) {
             world.log(LogLevel::WARNING, "No move candidates found, not making a move this turn");
@@ -24,7 +24,7 @@ namespace fen::fenworld::organism {
 
         moveTo(newPosition);
         world.findAndResolveCollision(this);
-        Organism::action();
+        Organism::action(action);
     }
 
     void Animal::onCollide(Organism &attacker) {

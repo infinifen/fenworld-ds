@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "LogLevel.h"
+#include "WorldAction.h"
 
 namespace fen::fenworld {
     class World;
@@ -49,7 +50,7 @@ namespace fen::fenworld {
 
         bool isSquareValid(XYCoords xy) const;
 
-        void doRound();
+        void doRound(WorldAction action);
 
         void draw();
 

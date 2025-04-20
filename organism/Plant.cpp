@@ -32,9 +32,9 @@ namespace fen::fenworld::organism {
         makeChild(newPlantSpace.value());
     }
 
-    void Plant::action() {
+    void Plant::action(WorldAction action) {
         trySeed();
-        Organism::action();
+        Organism::action(action);
     }
 
     void Plant::onCollide(Organism &attacker) {

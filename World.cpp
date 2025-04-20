@@ -61,7 +61,7 @@ namespace fen::fenworld {
         return xy.x() >= 0 && xy.y() >= 0 && xy.x() < this->width && xy.y() < this->height;
     }
 
-    void World::doRound() {
+    void World::doRound(WorldAction action) {
         log(LogLevel::DEBUG, "processing dead organisms");
         processDeadOrganisms();
         log(LogLevel::INFO, "world: starting round");
@@ -77,7 +77,7 @@ namespace fen::fenworld {
             std::stringstream ss;
             ss << organism->name() << " at " << organism->getPosition() << " is acting now";
             log(LogLevel::INFO, ss.str());
-            organism->action();
+            organism->action(action);
         }
     }
 

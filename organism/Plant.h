@@ -21,7 +21,7 @@ namespace fen::fenworld::organism {
         ~Plant() override = default;
         Plant() = delete;
 
-        void action() override;
+        void action(WorldAction action) override;
         void onCollide(Organism &attacker) override;
     };
 }

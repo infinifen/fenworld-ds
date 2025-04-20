@@ -18,7 +18,7 @@ namespace fen::fenworld::organism {
     }
 
 
-    void TestOrganism::action() {
+    void TestOrganism::action(WorldAction action) {
         world.log(LogLevel::DEBUG, "test organism action");
     }
 
