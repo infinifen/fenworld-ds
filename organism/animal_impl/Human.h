@@ -31,7 +31,7 @@ namespace fen::fenworld::organism {
 
         void draw() override;
 
-        Organism * makeChild(XYCoords pos) = delete;
+        Organism * makeChild(XYCoords pos) = 0;
 
         int getStrength() const override;
 

@@ -35,7 +35,7 @@ namespace fen::fenworld::organism {
     }
 
     std::vector<XYCoords> Turtle::getPotentialMoves() {
-        if (RngUtil::roll(MOVE_PROBABILITY, world.rng)) {
+        if (world.getRng().roll(MOVE_PROBABILITY)) {
             return Animal::getPotentialMoves();
         }
         world.log(LogLevel::INFO, "Turtle not moving this round.");

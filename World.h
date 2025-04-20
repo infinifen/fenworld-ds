@@ -10,6 +10,7 @@
 #include <vector>
 
 #include "LogLevel.h"
+#include "rngutil.h"
 #include "WorldAction.h"
 
 namespace fen::fenworld {
@@ -28,19 +29,20 @@ namespace fen::fenworld {
         std::set<organism::Organism *> deadOrganisms;
         int width;
         int height;
+        RngUtil<std::mt19937> rng;
 
         void processDeadOrganisms();
 
     public:
-        World(int width, int height, std::mt19937 rng);
-
-        std::mt19937 rng;
+        World(int width, int height, std::mt19937&& rng);
 
         const std::vector<organism::Organism *> &getOrganisms() const;
 
         int getWidth() const;
 
         int getHeight() const;
+
+        RngUtil<std::mt19937> getRng();
 
         std::optional<organism::Organism *> findAt(XYCoords xy);
 

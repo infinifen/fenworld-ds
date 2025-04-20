@@ -72,7 +72,7 @@ namespace fen::fenworld::organism {
         if (pos.empty()) {
             return std::nullopt;
         }
-        return RngUtil::randomFromVec(pos, world.rng);
+        return world.getRng().randomFromVec(pos);
     }
 
     void Organism::revertPosition() {

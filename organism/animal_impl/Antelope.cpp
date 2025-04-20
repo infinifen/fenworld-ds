@@ -45,7 +45,7 @@ namespace fen::fenworld::organism {
     }
 
     void Antelope::onCollide(Organism &attacker) {
-        if (RngUtil::roll(RUNAWAY_CHANCE, world.rng)) {
+        if (world.getRng().roll(RUNAWAY_CHANCE)) {
             auto pos = getPossibleRunawaySpace();
             if (pos) {
                 world.log(LogLevel::INFO, "Antelope evades the attack.");

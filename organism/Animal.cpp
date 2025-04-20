@@ -19,7 +19,7 @@ namespace fen::fenworld::organism {
             world.log(LogLevel::WARNING, "No move candidates found, not making a move this turn");
             return;
         }
-        auto newPosition = RngUtil::randomFromVec(moves, world.rng);
+        auto newPosition = world.getRng().randomFromVec(moves);
 
 
         moveTo(newPosition);

@@ -49,6 +49,10 @@ namespace fen::fenworld {
         return height;
     }
 
+    RngUtil<std::mt19937> World::getRng() {
+        return rng;
+    }
+
     int World::getWidth() const {
         return width;
     }
@@ -88,7 +92,7 @@ namespace fen::fenworld {
         deadOrganisms.clear();
     }
 
-    World::World(int width, int height, std::mt19937 rng) : width(width), height(height), rng(rng) {
+    World::World(int width, int height, std::mt19937&& rng) : width(width), height(height), rng(rng) {
         this->organisms = std::vector<organism::Organism *>();
     }
 

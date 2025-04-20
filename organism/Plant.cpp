@@ -11,7 +11,7 @@
 
 namespace fen::fenworld::organism {
     void Plant::trySeed() {
-        if (RngUtil::roll(seedProbability, world.rng)) {
+        if (world.getRng().roll(seedProbability)) {
             seed();
         }
     }

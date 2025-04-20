@@ -7,16 +7,25 @@
 #include <random>
 #include <vector>
 
+template <typename RNG>
 class RngUtil {
+    RNG rng;
 public:
-    template <typename TI, typename RNG>
-    static TI randomFromVec(std::vector<TI>& vec, RNG& rng) {
+    RNG& getRng() {
+        return rng;
+    }
+
+    explicit RngUtil(RNG rng)
+        : rng(std::move(rng)) {
+    }
+
+    template <typename TI>
+    TI randomFromVec(std::vector<TI>& vec) {
         auto idx = std::uniform_int_distribution<>(0, vec.size() - 1)(rng);
         return vec[idx];
     }
 
-    template <typename RNG>
-    static bool roll(float chance, RNG& rng) {
+    bool roll(float chance) {
         return std::uniform_real_distribution<float>(0, 1)(rng) < chance;
     }
 };
