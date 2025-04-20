@@ -1,0 +1,51 @@
+//
+// Created by fen on 20/04/25.
+//
+
+#ifndef DANDELION_H
+#define DANDELION_H
+#include "../Plant.h"
+
+namespace fen::fenworld::organism {
+    class Dandelion final : Plant {
+    public:
+        Dandelion(const XYCoords &position, int age, World &world)
+            : Plant(0, position, age, world, 0.12) {
+        }
+
+        Dandelion() = delete;
+
+        std::string name() override;
+
+        std::string getSpecies() const override;
+
+        void draw() override;
+
+        Organism * makeChild(XYCoords pos) override;
+
+        void action() override;
+    };
+
+    inline std::string Dandelion::name() {
+        return "Dandelion";
+    }
+
+    inline std::string Dandelion::getSpecies() const {
+        return "plant.dandelion";
+    }
+
+    inline void Dandelion::draw() {
+    }
+
+    inline Organism * Dandelion::makeChild(XYCoords pos) {
+        return new Dandelion(pos, 0, world);
+    }
+
+    inline void Dandelion::action() {
+        trySeed();
+        trySeed();
+        Plant::action(); // third attempt happens here
+    }
+}
+
+#endif //DANDELION_H
