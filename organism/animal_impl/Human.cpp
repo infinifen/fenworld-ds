@@ -66,6 +66,7 @@ namespace fen::fenworld::organism {
                 abilityCooldown = MAX_ABILITY_COOLDOWN;
             } else {
                 world.organismLog(LogLevel::WARNING, this, "Cannot use human ability; it's on cooldown");
+                abilityCooldown--;
             }
         } else {
             abilityCooldown--;
