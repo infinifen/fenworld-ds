@@ -10,7 +10,10 @@
 namespace fen::fenworld::organism {
     class Plant : public Organism {
     protected:
+        Plant(World &world, float sp);
+
         float seedProbability;
+
         virtual void trySeed();
         virtual void seed();
 

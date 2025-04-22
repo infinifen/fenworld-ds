@@ -10,6 +10,9 @@ namespace fen::fenworld::organism {
     Turtle::Turtle(const XYCoords &position, int age, World &world) : Animal(1, 2, position, age, world) {
     }
 
+    Turtle::Turtle(World &world): Animal(world) {
+    }
+
     std::string Turtle::name() {
         return "Turtle";
     }

@@ -16,6 +16,7 @@ namespace fen::fenworld::organism {
 
     public:
         Human(const XYCoords &position, int age, World &world);
+        Human(World& world);
 
     protected:
         std::optional<XYCoords> getPossibleChildSpace() override;

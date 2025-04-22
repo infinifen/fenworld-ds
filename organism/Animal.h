@@ -18,9 +18,9 @@ namespace fen::fenworld::organism {
     public:
         ~Animal() override = default;
 
-        Animal(int initiative, int strength, const XYCoords &position, int age, World &world)
-            : Organism(initiative, strength, position, age, world) {
-        }
+        explicit Animal(World& world);
+
+        Animal(int initiative, int strength, const XYCoords &position, int age, World &world);
 
         void onCollide(Organism &attacker) override;
 

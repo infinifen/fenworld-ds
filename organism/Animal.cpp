@@ -27,6 +27,12 @@ namespace fen::fenworld::organism {
         Organism::action(action);
     }
 
+    Animal::Animal(World &world): Organism(world) {
+    }
+
+    Animal::Animal(int initiative, int strength, const XYCoords &position, int age, World &world): Organism(initiative, strength, position, age, world) {
+    }
+
     void Animal::onCollide(Organism &attacker) {
         if (attacker.getSpecies() == getSpecies()) {
             attacker.revertPosition();

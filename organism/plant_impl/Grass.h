@@ -13,6 +13,9 @@ namespace fen::fenworld::organism {
             : Plant(0, position, age, world, 0.4) {
         }
 
+        explicit Grass(World& world): Plant(world, 0.4) {
+        }
+
         std::string name() override;
 
         std::string getSpecies() const override;

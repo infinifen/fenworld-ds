@@ -9,8 +9,9 @@
 namespace fen::fenworld::organism {
     class Fox final : Animal {
     public:
-        Fox(const XYCoords &position, int age, World &world): Animal(7, 3, position, age, world) {
-        }
+        Fox(const XYCoords &position, int age, World &world);
+
+        Fox(World& world);
 
         std::string name() override;
 

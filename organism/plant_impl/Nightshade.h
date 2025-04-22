@@ -9,9 +9,13 @@
 namespace fen::fenworld::organism {
 
     class Nightshade : public Plant {
+        static const inline int SEED_PROBABLIITY = 0.05;
     public:
         Nightshade(const XYCoords &position, int age, World &world)
-            : Plant(10, position, age, world, 0.05) {
+            : Plant(10, position, age, world, SEED_PROBABLIITY) {
+        }
+
+        explicit Nightshade(World& world): Plant(world, SEED_PROBABLIITY) {
         }
 
         std::string name() override;

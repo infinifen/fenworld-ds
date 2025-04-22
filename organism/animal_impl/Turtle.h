@@ -13,6 +13,7 @@ namespace fen::fenworld::organism {
 
     public:
         Turtle(const XYCoords &position, int age, World &world);
+        Turtle(World &world);
 
         std::string name() override;
 

@@ -10,6 +10,10 @@
 
 
 namespace fen::fenworld::organism {
+
+    Plant::Plant(World &world, float sp): Organism(world), seedProbability(sp) {
+    }
+
     void Plant::trySeed() {
         if (world.getRng().roll(seedProbability)) {
             seed();

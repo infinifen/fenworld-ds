@@ -17,6 +17,8 @@ namespace fen::fenworld::organism {
     public:
         Antelope(const XYCoords &position, int age, World &world);
 
+        Antelope(World& world);
+
         std::string name() override;
 
         std::string getSpecies() const override;

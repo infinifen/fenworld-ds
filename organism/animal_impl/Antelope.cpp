@@ -29,6 +29,9 @@ namespace fen::fenworld::organism {
     Antelope::Antelope(const XYCoords &position, int age, World &world): Animal(4, 4, position, age, world) {
     }
 
+    Antelope::Antelope(World &world): Animal(world) {
+    }
+
     std::string Antelope::name() {
         return "Antelope";
     }

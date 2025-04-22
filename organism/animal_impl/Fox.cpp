@@ -5,6 +5,11 @@
 #include "Fox.h"
 
 namespace fen::fenworld::organism {
+    Fox::Fox(const XYCoords &position, int age, World &world): Animal(7, 3, position, age, world) {
+    }
+
+    Fox::Fox(World &world): Animal(world) {}
+
     std::string Fox::name() {
         return "Fox";
     }

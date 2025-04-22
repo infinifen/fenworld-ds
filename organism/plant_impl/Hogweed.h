@@ -20,6 +20,11 @@ namespace fen::fenworld::organism {
             strength = 99;
         }
 
+        explicit Hogweed(World& world): Nightshade(world) {
+            seedProbability = 0.04;
+            strength = 99;
+        }
+
         inline Organism * makeChild(XYCoords pos) override;
 
         void action(WorldAction action) override;

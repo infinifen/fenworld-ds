@@ -11,6 +11,7 @@ namespace fen::fenworld::organism {
     class Sheep final : Animal {
     public:
         Sheep(const XYCoords &position, int age, World &world);
+        Sheep(World& world);
 
         std::string name() override;
 
@@ -23,6 +24,9 @@ namespace fen::fenworld::organism {
 
     inline Sheep::Sheep(const XYCoords &position, int age, World &world)
         : Animal(4, 4, position, age, world) {
+    }
+
+    inline Sheep::Sheep(World &world): Animal(world) {
     }
 
     inline std::string Sheep::name() {
