@@ -63,7 +63,7 @@ namespace fen::fenworld::organism {
 
         void moveTo(XYCoords position);
 
-        void serialize(std::ostream& os);
+        virtual void serialize(std::ostream& os);
 
         static int compareByMoveOrder(const Organism* a, const Organism* b);
     };
