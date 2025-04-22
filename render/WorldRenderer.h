@@ -10,6 +10,8 @@
 
 namespace fen::fenworld::render {
     class WorldRenderer {
+        enum class RendererMode {NORMAL, INSPECT};
+
         const static inline int STATUS_HEIGHT = 3;
 
         std::shared_ptr<World> world;
@@ -23,6 +25,7 @@ namespace fen::fenworld::render {
         bool roundLogsOnly;
         WorldAction currentAction;
         std::string statusMessage;
+        RendererMode mode;
 
         void increaseNumericArgument(int input);
 

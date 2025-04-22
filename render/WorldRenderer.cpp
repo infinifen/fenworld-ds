@@ -13,7 +13,7 @@ namespace fen::fenworld::render {
                                                                 statusWindow(nullptr), numericArgument(0),
                                                                 scrollAmount(0),
                                                                 roundLogsOnly(false),
-                                                                currentAction(WorldAction::NONE), world(world) {
+                                                                currentAction(WorldAction::NONE), mode(RendererMode::NORMAL), world(world) {
     }
 
     void WorldRenderer::setup() {
@@ -175,7 +175,7 @@ namespace fen::fenworld::render {
             return;
         }
 
-        mvwprintw(statusWindow, 2, 0, "human: str %d, age %d", (*human)->getStrength());
+        mvwprintw(statusWindow, 2, 0, "human: str %d, age %d", (*human)->getStrength(), (*human)->getAge());
     }
 
     void WorldRenderer::drawStatus() {
