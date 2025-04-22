@@ -24,4 +24,7 @@ add_executable(fenworld_cpp main.cpp organism/Organism.cpp organism/Organism.h W
         WorldAction.h
         organism/animal_impl/Human.cpp
         organism/animal_impl/Human.h
+        AbstractLogger.h
+        render/RenderLogger.cpp
+        render/RenderLogger.h
 )

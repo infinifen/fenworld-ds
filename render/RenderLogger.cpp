@@ -1,0 +1,26 @@
+//
+// Created by fen on 22/04/25.
+//
+
+#include "RenderLogger.h"
+
+#include <sstream>
+
+namespace fen::fenworld::render {
+    const std::vector<std::string> & RenderLogger::get_logs() const {
+        return logs;
+    }
+
+    void RenderLogger::worldLog(LogLevel level, const std::string &message) {
+        std::stringstream ss;
+        ss << "[" << level << "]  " << message;
+        logs.push_back(std::move(ss.str()));
+    }
+
+    void RenderLogger::organismLog(LogLevel level, organism::Organism *organism, const std::string &message) {
+        std::stringstream ss;
+        std::string orgName = organism ? organism->name() : "???";
+        ss << "[" << level << "] (" << orgName << ") " << message;
+        logs.push_back(std::move(ss.str()));
+    }
+}

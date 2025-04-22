@@ -6,9 +6,11 @@
 #define FENWORLD_CPP_WORLD_H
 
 #include <functional>
+#include <memory>
 #include <set>
 #include <vector>
 
+#include "AbstractLogger.h"
 #include "LogLevel.h"
 #include "rngutil.h"
 #include "WorldAction.h"
@@ -30,11 +32,12 @@ namespace fen::fenworld {
         int width;
         int height;
         RngUtil<std::mt19937> rng;
+        std::unique_ptr<AbstractLogger> logger;
 
         void processDeadOrganisms();
 
     public:
-        World(int width, int height, std::mt19937&& rng);
+        World(int width, int height, std::mt19937&& rng, std::unique_ptr<AbstractLogger>&& logger);
 
         const std::vector<organism::Organism *> &getOrganisms() const;
 

@@ -14,6 +14,10 @@
 #include "XYCoords.h"
 
 namespace fen::fenworld {
+    World::World(int width, int height, std::mt19937&& rng, std::unique_ptr<AbstractLogger>&& logger) : width(width), height(height), rng(rng), logger(std::move(logger)) {
+        this->organisms = std::vector<organism::Organism *>();
+    }
+
     std::optional<organism::Organism *> World::findAt(XYCoords xy) {
         return findAt(xy, [&](auto _) { return true; });
     }
@@ -90,10 +94,6 @@ namespace fen::fenworld {
             delete organism;
         }
         deadOrganisms.clear();
-    }
-
-    World::World(int width, int height, std::mt19937&& rng) : width(width), height(height), rng(rng) {
-        this->organisms = std::vector<organism::Organism *>();
     }
 
     void World::log(LogLevel lvl, const std::string &msg) {
