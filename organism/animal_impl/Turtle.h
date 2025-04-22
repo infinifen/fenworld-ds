@@ -20,7 +20,7 @@ namespace fen::fenworld::organism {
 
         std::string getSpecies() const override;
 
-        void draw() override;
+        char drawCharacter() override;
 
         Organism *makeChild(XYCoords pos) override;
 

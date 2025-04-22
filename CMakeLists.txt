@@ -3,7 +3,7 @@ project(fenworld_cpp)
 
 set(CMAKE_CXX_STANDARD 20)
 
-add_executable(fenworld_cpp main.cpp organism/Organism.cpp organism/Organism.h World.cpp World.h XYCoords.cpp XYCoords.h organism/TestOrganism.cpp organism/TestOrganism.h organism/Animal.cpp organism/Animal.h
+add_executable(fenworld_cpp main.cpp organism/Organism.cpp organism/Organism.h World.cpp World.h XYCoords.cpp XYCoords.h organism/Animal.cpp organism/Animal.h
         rngutil.h
         LogLevel.cpp
         LogLevel.h
@@ -27,4 +27,6 @@ add_executable(fenworld_cpp main.cpp organism/Organism.cpp organism/Organism.h W
         AbstractLogger.h
         render/RenderLogger.cpp
         render/RenderLogger.h
+        render/WorldRenderer.cpp
+        render/WorldRenderer.h
 )

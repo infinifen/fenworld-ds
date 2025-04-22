@@ -39,8 +39,7 @@ namespace fen::fenworld::organism {
         virtual std::string name() = 0;
         virtual std::string getSpecies() const = 0;
 
-        // todo: redo the parameter list once the world renderer situation is clear
-        virtual void draw() = 0;
+        virtual char drawCharacter() = 0;
 
         void tickAge();
 

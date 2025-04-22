@@ -13,7 +13,8 @@ namespace fen::fenworld::organism {
         return "animal.fox";
     }
 
-    void Fox::draw() {
+    char Fox::drawCharacter() {
+        return 'F';
     }
 
     Organism * Fox::makeChild(XYCoords pos) {

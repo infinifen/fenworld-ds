@@ -29,7 +29,8 @@ namespace fen::fenworld::organism {
         return "animal.human";
     }
 
-    void Human::draw() {
+    char Human::drawCharacter() {
+        return '@';
     }
 
     int Human::getStrength() const {

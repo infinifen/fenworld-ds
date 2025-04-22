@@ -23,6 +23,8 @@ namespace fen::fenworld::organism {
         Hogweed() = delete;
 
         void action(WorldAction action) override;
+
+        char drawCharacter() override;
     };
 
     inline std::string Hogweed::name() {
@@ -44,6 +46,11 @@ namespace fen::fenworld::organism {
         }
         Nightshade::action(action);
     }
+
+    inline char Hogweed::drawCharacter() {
+        return '!';
+    }
+
 }
 
 #endif //HOGWEED_H

@@ -18,7 +18,7 @@ namespace fen::fenworld::organism {
 
         std::string getSpecies() const override;
 
-        void draw() override;
+        char drawCharacter() override;
 
         Wolf *makeChild(XYCoords pos) override;
     };
@@ -35,8 +35,8 @@ namespace fen::fenworld::organism {
         return "animal.wolf";
     }
 
-    inline void Wolf::draw() {
-
+    inline char Wolf::drawCharacter() {
+        return 'W';
     }
 
     inline Wolf *Wolf::makeChild(XYCoords pos) {

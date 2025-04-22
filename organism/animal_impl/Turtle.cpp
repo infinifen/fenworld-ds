@@ -18,7 +18,8 @@ namespace fen::fenworld::organism {
         return "Turtle";
     }
 
-    void Turtle::draw() {
+    char Turtle::drawCharacter() {
+        return 'T';
     }
 
     Organism * Turtle::makeChild(XYCoords pos) {

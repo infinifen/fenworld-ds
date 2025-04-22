@@ -37,7 +37,8 @@ namespace fen::fenworld::organism {
         return "animal.antelope";
     }
 
-    void Antelope::draw() {
+    char Antelope::drawCharacter() {
+        return 'A';
     }
 
     Organism *Antelope::makeChild(XYCoords pos) {
