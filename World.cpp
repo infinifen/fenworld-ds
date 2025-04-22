@@ -111,6 +111,9 @@ namespace fen::fenworld {
     }
 
     void World::registerOrganism(organism::Organism *org) {
+        if (!org->isValid()) {
+            throw std::runtime_error("uninitialized organism passed to registerOrganism");
+        }
         this->organisms.push_back(org);
     }
 

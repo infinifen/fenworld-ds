@@ -25,10 +25,16 @@ namespace fen::fenworld::organism {
         XYCoords returnPosition;
         int age;
         World &world;
+        bool valid;
+
         virtual std::optional<XYCoords> getPossibleChildSpace();
 
     public:
+        explicit Organism(World& world);
+
         Organism(int initiative, int strength, XYCoords position, int age, World &world);
+
+        bool isValid() const;
 
         const XYCoords &getPosition() const;
 

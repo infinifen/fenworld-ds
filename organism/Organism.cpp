@@ -71,7 +71,7 @@ namespace fen::fenworld::organism {
 
     std::optional<XYCoords> Organism::getPossibleChildSpace() {
         auto pos = world.adjacentSquares({getX(), getY()});
-        std::erase_if(pos, [&](auto& xy) {
+        std::erase_if(pos, [&](auto &xy) {
             return world.findAt(xy).has_value();
         });
         if (pos.empty()) {
@@ -80,12 +80,20 @@ namespace fen::fenworld::organism {
         return world.getRng().randomFromVec(pos);
     }
 
+    bool Organism::isValid() const {
+        return valid;
+    }
+
     void Organism::revertPosition() {
         this->position = this->returnPosition;
     }
 
+    Organism::Organism(World &world): initiative(0), strength(0), position(0, 0), returnPosition(0, 0), age(0),
+                                      world(world), valid(false) {
+    }
+
     Organism::Organism(int initiative, int strength, XYCoords position, int age, World &world) : initiative(initiative),
-        strength(strength), position(position), returnPosition(position), age(age), world(world) {
+        strength(strength), position(position), returnPosition(position), age(age), world(world), valid(true) {
         world.registerOrganism(this);
     }
 
