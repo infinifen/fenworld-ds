@@ -17,7 +17,6 @@ namespace fen::fenworld::organism {
 
     public:
         ~Animal() override = default;
-        Animal() = delete;
 
         Animal(int initiative, int strength, const XYCoords &position, int age, World &world)
             : Organism(initiative, strength, position, age, world) {

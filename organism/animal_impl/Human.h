@@ -15,8 +15,6 @@ namespace fen::fenworld::organism {
         int getMinStrength() const;
 
     public:
-        Human() = delete;
-
         Human(const XYCoords &position, int age, World &world);
 
     protected:

@@ -10,8 +10,6 @@
 namespace fen::fenworld::organism {
     class Sheep final : Animal {
     public:
-        Sheep() = delete;
-
         Sheep(const XYCoords &position, int age, World &world);
 
         std::string name() override;

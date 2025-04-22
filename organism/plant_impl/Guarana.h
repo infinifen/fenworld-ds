@@ -14,8 +14,6 @@ namespace fen::fenworld::organism {
             : Plant(0, position, age, world, 0.3) {
         }
 
-        Guarana() = delete;
-
         std::string name() override;
 
         std::string getSpecies() const override;

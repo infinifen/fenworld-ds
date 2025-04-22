@@ -23,8 +23,6 @@ namespace fen::fenworld::organism {
         Organism * makeChild(XYCoords pos) override;
 
         void onCollide(Organism &attacker) override;
-
-        Nightshade() = delete;
     };
 
     inline std::string Nightshade::name() {

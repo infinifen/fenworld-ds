@@ -13,8 +13,6 @@ namespace fen::fenworld::organism {
             : Plant(0, position, age, world, 0.4) {
         }
 
-        Grass() = delete;
-
         std::string name() override;
 
         std::string getSpecies() const override;

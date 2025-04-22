@@ -12,8 +12,6 @@ namespace fen::fenworld::organism {
         inline const static float MOVE_PROBABILITY = 0.25;
 
     public:
-        Turtle() = delete;
-
         Turtle(const XYCoords &position, int age, World &world);
 
         std::string name() override;

@@ -9,8 +9,6 @@
 namespace fen::fenworld::organism {
     class Fox final : Animal {
     public:
-        Fox() = delete;
-
         Fox(const XYCoords &position, int age, World &world): Animal(7, 3, position, age, world) {
         }
 

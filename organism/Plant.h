@@ -19,7 +19,6 @@ namespace fen::fenworld::organism {
             : Organism(0, strength, position, age, world), seedProbability(seedProbability) {
         }
         ~Plant() override = default;
-        Plant() = delete;
 
         void action(WorldAction action) override;
         void onCollide(Organism &attacker) override;

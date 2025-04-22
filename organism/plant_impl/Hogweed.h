@@ -22,8 +22,6 @@ namespace fen::fenworld::organism {
 
         inline Organism * makeChild(XYCoords pos) override;
 
-        Hogweed() = delete;
-
         void action(WorldAction action) override;
 
         char drawCharacter() override;

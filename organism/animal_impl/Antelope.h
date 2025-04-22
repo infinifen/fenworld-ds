@@ -15,8 +15,6 @@ namespace fen::fenworld::organism {
         std::vector<XYCoords> getPotentialMoves() override;
 
     public:
-        Antelope() = delete;
-
         Antelope(const XYCoords &position, int age, World &world);
 
         std::string name() override;
