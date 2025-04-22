@@ -8,7 +8,7 @@
 
 namespace fen::fenworld::organism {
 
-    class Guarana : Plant {
+    class Guarana : public Plant {
     public:
         Guarana(const XYCoords &position, int age, World &world)
             : Plant(0, position, age, world, 0.3) {

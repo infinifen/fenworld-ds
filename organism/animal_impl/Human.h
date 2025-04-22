@@ -8,7 +8,7 @@
 
 namespace fen::fenworld::organism {
 
-    class Human : Animal {
+    class Human : public Animal {
         int abilityCooldown;
         static const inline int MAX_ABILITY_COOLDOWN = 5;
 

@@ -8,7 +8,7 @@
 
 namespace fen::fenworld::organism {
 
-    class Hogweed final : Nightshade {
+    class Hogweed final : public Nightshade {
     public:
         inline std::string name() override;
 

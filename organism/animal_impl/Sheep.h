@@ -8,7 +8,7 @@
 
 
 namespace fen::fenworld::organism {
-    class Sheep final : Animal {
+    class Sheep final : public Animal {
     public:
         Sheep(const XYCoords &position, int age, World &world);
         Sheep(World& world);

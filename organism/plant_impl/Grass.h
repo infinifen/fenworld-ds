@@ -7,7 +7,7 @@
 #include "../Plant.h"
 
 namespace fen::fenworld::organism {
-    class Grass final : Plant {
+    class Grass final : public Plant {
     public:
         Grass(const XYCoords &position, int age, World &world)
             : Plant(0, position, age, world, 0.4) {

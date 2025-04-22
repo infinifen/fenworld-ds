@@ -8,7 +8,7 @@
 
 namespace fen::fenworld::organism {
 
-    class Antelope final : Animal {
+    class Antelope final : public Animal {
         std::optional<XYCoords> getPossibleRunawaySpace();
         inline const static float RUNAWAY_CHANCE = 0.5;
     protected:

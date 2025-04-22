@@ -8,7 +8,7 @@
 
 namespace fen::fenworld::organism {
 
-    class Turtle final : Animal {
+    class Turtle final : public Animal {
         inline const static float MOVE_PROBABILITY = 0.25;
 
     public:

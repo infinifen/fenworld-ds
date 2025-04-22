@@ -7,7 +7,7 @@
 #include "../Animal.h"
 
 namespace fen::fenworld::organism {
-    class Fox final : Animal {
+    class Fox final : public Animal {
     public:
         Fox(const XYCoords &position, int age, World &world);
 
