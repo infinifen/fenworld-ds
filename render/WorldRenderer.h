@@ -10,7 +10,7 @@
 
 namespace fen::fenworld::render {
     class WorldRenderer {
-        const static inline int STATUS_HEIGHT = 2;
+        const static inline int STATUS_HEIGHT = 3;
 
         std::shared_ptr<World> world;
 
@@ -19,6 +19,8 @@ namespace fen::fenworld::render {
         WINDOW* statusWindow;
 
         int numericArgument;
+        int scrollAmount;
+        bool roundLogsOnly;
         WorldAction currentAction;
         std::string statusMessage;
 
@@ -29,6 +31,8 @@ namespace fen::fenworld::render {
         void drawPlayfield();
 
         void drawLogs();
+
+        void drawHumanInfo();
 
         void drawStatus();
 

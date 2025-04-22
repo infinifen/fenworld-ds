@@ -70,6 +70,7 @@ namespace fen::fenworld {
     }
 
     void World::doRound(WorldAction action) {
+        logger->roundStart();
         log(LogLevel::INFO, "world: starting round");
         std::ranges::sort(organisms, organism::Organism::compareByMoveOrder);
         // copy the organism vector as the original can get changed during iteration due to new organisms being added

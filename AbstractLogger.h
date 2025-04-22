@@ -17,6 +17,7 @@ namespace fen::fenworld {
     public:
         virtual ~AbstractLogger() = default;
 
+        virtual void roundStart() = 0;
         virtual void worldLog(LogLevel level, const std::string& message) = 0;
         virtual void organismLog(LogLevel level, organism::Organism* organism, const std::string& message) = 0;
     };

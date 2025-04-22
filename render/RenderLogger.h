@@ -12,9 +12,15 @@ namespace fen::fenworld::render {
 
     class RenderLogger : public AbstractLogger {
         std::vector<std::string> logs;
+        std::vector<std::string> roundLogs;
 
     public:
-        const std::vector<std::string> & get_logs() const;
+        const std::vector<std::string> & getLogs() const;
+        const std::vector<std::string> & getRoundLogs() const;
+
+        ~RenderLogger() override = default;
+
+        void roundStart() override;
 
         void worldLog(LogLevel level, const std::string &message) override;
 
