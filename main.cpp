@@ -18,7 +18,7 @@ using namespace fen::fenworld;
 int main() {
     std::cout << "Hello, World!" << std::endl;
     auto logger = std::make_shared<render::RenderLogger>();
-    auto world = std::make_shared<World>(10, 10, std::mt19937(126223329842398459233), std::move(logger)); // NOLINT(*-msc51-cpp)
+    auto world = std::make_shared<World>(24, 24, std::mt19937(126223329842398459233), std::move(logger)); // NOLINT(*-msc51-cpp)
     new organism::Sheep({0, 0}, 0, *world);
     new organism::Sheep({0, 1}, 0, *world);
     new organism::Wolf({0, 2}, 0, *world);
@@ -43,7 +43,7 @@ int main() {
     auto renderer = std::make_unique<render::WorldRenderer>(world);
     renderer->setup();
     for (;;) {
-        renderer->mainloop();
+        renderer->act();
     }
 
     return 0;

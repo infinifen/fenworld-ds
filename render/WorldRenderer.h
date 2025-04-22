@@ -45,7 +45,7 @@ namespace fen::fenworld::render {
 
         void setup();
 
-        void mainloop();
+        void act();
     };
 }
 

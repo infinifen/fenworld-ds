@@ -24,10 +24,11 @@ namespace fen::fenworld::render {
         refresh();
         noecho();
         curs_set(0);
-        playfieldWindow = newwin(world->getHeight() + 1, world->getWidth() + 1, 0, 0);
+        playfieldWindow = newwin(world->getHeight() + 2, world->getWidth() + 2, 0, 0);
         logWindow = newwin(LINES - STATUS_HEIGHT - 1, 0, 0, world->getWidth() + 2);
         statusWindow = newwin(STATUS_HEIGHT, 0, LINES - STATUS_HEIGHT, 0);
         keypad(playfieldWindow, true);
+        wbkgd(playfieldWindow, '.');
         draw();
     }
 
@@ -42,6 +43,10 @@ namespace fen::fenworld::render {
     void WorldRenderer::processInput(int input) {
         switch (input) {
             case ' ':
+                if (currentAction == WorldAction::NONE) {
+                    statusMessage = "please specify an action";
+                    break;
+                }
                 for (int i = 0; i < std::max(1, numericArgument); i++)
                     world->doRound(currentAction);
                 statusMessage = "executed turn";
@@ -138,8 +143,9 @@ namespace fen::fenworld::render {
 
     void WorldRenderer::drawPlayfield() {
         werase(playfieldWindow);
+        wborder(playfieldWindow, '|', '|', '-', '-', '+', '+', '+', '+');
         for (auto org: world->getOrganisms()) {
-            mvwaddch(playfieldWindow, org->getY(), org->getX(), org->drawCharacter());
+            mvwaddch(playfieldWindow, org->getY() + 1, org->getX() + 1, org->drawCharacter());
         }
     }
 
@@ -206,7 +212,7 @@ namespace fen::fenworld::render {
         wrefresh(logWindow);
     }
 
-    void WorldRenderer::mainloop() {
+    void WorldRenderer::act() {
         int input = wgetch(playfieldWindow);
         processInput(input);
         draw();
