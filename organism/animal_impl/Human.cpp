@@ -13,7 +13,7 @@ namespace fen::fenworld::organism {
                                                                    abilityCooldown(-5) {
     }
 
-    Human::Human(World &world): Animal(world) {
+    Human::Human(World &world): Animal(world), abilityCooldown(-5) {
     }
 
     std::optional<XYCoords> Human::getPossibleChildSpace() {
