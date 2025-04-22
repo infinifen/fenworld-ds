@@ -69,6 +69,8 @@ namespace fen::fenworld {
         void kill(organism::Organism &organism);
 
         void findAndResolveCollision(organism::Organism * animal);
+
+        void serialize(std::ostream& os);
     };
 } // fenworld
 

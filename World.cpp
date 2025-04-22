@@ -7,6 +7,7 @@
 #include <iostream>
 #include "World.h"
 
+#include <format>
 #include <functional>
 #include <sstream>
 
@@ -129,6 +130,15 @@ namespace fen::fenworld {
                     "] detected at " << animal->getPosition();
             log(LogLevel::INFO, ss.str());
             defendingOrganism.value()->onCollide(*animal);
+        }
+    }
+
+    void World::serialize(std::ostream &os) {
+        os << "rng " << rng.getRng() << std::endl;
+        os << "width " << width  << std::endl << "height " << height << std::endl;
+        for (auto organism: organisms) {
+            os << "organism " << organism->getSpecies() << std::endl;
+            organism->serialize(os);
         }
     }
 }

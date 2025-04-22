@@ -58,6 +58,11 @@ namespace fen::fenworld::organism {
         this->position = position;
     }
 
+    void Organism::serialize(std::ostream &os) {
+        os << initiative << strength << age << position.x() << position.y();
+        os << returnPosition.x() << returnPosition.y();
+    }
+
     int Organism::compareByMoveOrder(const Organism *a, const Organism *b) {
         return a->getInitiative() > b->getInitiative() || (
                    a->getInitiative() == b->getInitiative() && a->getAge() > b->getAge());
