@@ -22,6 +22,14 @@ namespace fen::fenworld {
     inline bool operator|(WorldAction a, WorldAction b) {
         return static_cast<int>(a) | static_cast<int>(b);
     }
+
+    inline WorldAction operator^(WorldAction a, WorldAction b) {
+        return static_cast<WorldAction>(static_cast<int>(a) ^ static_cast<int>(b));
+    }
+
+    inline void operator^=(WorldAction& a, WorldAction b) {
+        a = a ^ b;
+    }
 }
 
 #endif //WORLDACTION_H

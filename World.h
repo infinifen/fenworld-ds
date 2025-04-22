@@ -34,6 +34,10 @@ namespace fen::fenworld {
         RngUtil<std::mt19937> rng;
         std::shared_ptr<AbstractLogger> logger;
 
+    public:
+        std::shared_ptr<AbstractLogger> getLogger() const;
+
+    private:
         void processDeadOrganisms();
         void log(LogLevel lvl, const std::string& msg);
 
@@ -46,7 +50,7 @@ namespace fen::fenworld {
 
         int getHeight() const;
 
-        RngUtil<std::mt19937> getRng();
+        RngUtil<std::mt19937>& getRng();
 
         std::optional<organism::Organism *> findAt(XYCoords xy);
 
@@ -57,8 +61,6 @@ namespace fen::fenworld {
         bool isSquareValid(XYCoords xy) const;
 
         void doRound(WorldAction action);
-
-        void draw();
 
         void organismLog(LogLevel lvl, organism::Organism* organism, const std::string &msg);
 

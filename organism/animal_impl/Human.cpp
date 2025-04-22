@@ -33,6 +33,10 @@ namespace fen::fenworld::organism {
         return '@';
     }
 
+    Organism * Human::makeChild(XYCoords pos) {
+        throw std::runtime_error("Human cannot have children");
+    }
+
     int Human::getStrength() const {
         return std::max(getMinStrength(), strength);
     }

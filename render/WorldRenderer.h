@@ -1,0 +1,48 @@
+//
+// Created by fen on 22/04/25.
+//
+
+#ifndef WORLDRENDERER_H
+#define WORLDRENDERER_H
+#include <memory>
+#include "../World.h"
+#include <ncurses.h>
+
+namespace fen::fenworld::render {
+    class WorldRenderer {
+        const static inline int STATUS_HEIGHT = 2;
+
+        std::shared_ptr<World> world;
+
+        WINDOW* playfieldWindow;
+        WINDOW* logWindow;
+        WINDOW* statusWindow;
+
+        int numericArgument;
+        WorldAction currentAction;
+        std::string statusMessage;
+
+        void increaseNumericArgument(int input);
+
+        void processInput(int input);
+
+        void drawPlayfield();
+
+        void drawLogs();
+
+        void drawStatus();
+
+        void draw();
+
+    public:
+        WorldRenderer(std::shared_ptr<World> world);
+
+        ~WorldRenderer();
+
+        void setup();
+
+        void mainloop();
+    };
+}
+
+#endif //WORLDRENDERER_H

@@ -1,0 +1,177 @@
+//
+// Created by fen on 22/04/25.
+//
+
+#include "WorldRenderer.h"
+
+#include <sstream>
+
+#include "RenderLogger.h"
+
+namespace fen::fenworld::render {
+    WorldRenderer::WorldRenderer(std::shared_ptr<World> world): playfieldWindow(nullptr), logWindow(nullptr),
+                                                                statusWindow(nullptr), numericArgument(0),
+                                                                currentAction(WorldAction::NONE), world(world) {
+    }
+
+    void WorldRenderer::setup() {
+        setlocale(LC_ALL, ""); // can't render the polish characters in my name without this
+        initscr();
+        start_color();
+        clear();
+        refresh();
+        noecho();
+        curs_set(0);
+        playfieldWindow = newwin(world->getHeight() + 1, world->getWidth() + 1, 0, 0);
+        logWindow = newwin(LINES - STATUS_HEIGHT - 1, 0, 0, world->getWidth() + 2);
+        statusWindow = newwin(STATUS_HEIGHT, 0, LINES - STATUS_HEIGHT - 1, 0);
+        keypad(playfieldWindow, true);
+        draw();
+    }
+
+    void WorldRenderer::increaseNumericArgument(int input) {
+        numericArgument *= 10;
+        numericArgument += input - '0';
+        std::stringstream ss;
+        ss << numericArgument;
+        statusMessage = ss.str();
+    }
+
+    void WorldRenderer::processInput(int input) {
+        switch (input) {
+            case ' ':
+                for (int i = 0; i < std::max(1, numericArgument); i++)
+                    world->doRound(currentAction);
+                statusMessage = "executed turn";
+                numericArgument = 0;
+                break;
+
+            case 'q':
+                // todo: do this more gracefully
+                exit(EXIT_SUCCESS);
+                break;
+
+            case '0':
+            case '1':
+            case '2':
+            case '3':
+            case '4':
+            case '5':
+            case '6':
+            case '7':
+            case '8':
+            case '9':
+                increaseNumericArgument(input);
+                break;
+
+            case 'h':
+            case KEY_LEFT:
+                if (currentAction & WorldAction::GO_RIGHT) {
+                    currentAction ^= WorldAction::GO_RIGHT;
+                }
+                currentAction ^= WorldAction::GO_LEFT;
+                break;
+
+            case 'j':
+            case KEY_DOWN:
+                if (currentAction & WorldAction::GO_UP) {
+                    currentAction ^= WorldAction::GO_UP;
+                }
+                currentAction ^= WorldAction::GO_DOWN;
+                break;
+
+            case 'k':
+            case KEY_UP:
+                if (currentAction & WorldAction::GO_DOWN) {
+                    currentAction ^= WorldAction::GO_DOWN;
+                }
+                currentAction ^= WorldAction::GO_UP;
+                break;
+
+            case 'l':
+            case KEY_RIGHT:
+                if (currentAction & WorldAction::GO_LEFT) {
+                    currentAction ^= WorldAction::GO_LEFT;
+                }
+                currentAction ^= WorldAction::GO_RIGHT;
+                break;
+
+            case ';':
+                currentAction = WorldAction::NONE;
+                break;
+
+            case 'z':
+                currentAction ^= WorldAction::ABILITY;
+                break;
+
+            default:
+                statusMessage = "unknown command";
+                numericArgument = 0;
+        }
+    }
+
+    void WorldRenderer::drawPlayfield() {
+        werase(playfieldWindow);
+        for (auto org: world->getOrganisms()) {
+            mvwaddch(playfieldWindow, org->getY(), org->getX(), org->drawCharacter());
+        }
+    }
+
+    void WorldRenderer::drawLogs() {
+        werase(logWindow);
+        auto cast_pointer = std::dynamic_pointer_cast<RenderLogger>(world->getLogger());
+        if (cast_pointer == nullptr) {
+            throw std::runtime_error("Logger type not suitable for WorldRenderer");
+        }
+        auto &logs = cast_pointer->get_logs();
+        int logsDrawn = std::min((int) logs.size(), LINES - STATUS_HEIGHT - 2);
+        for (int i = 0; i < logsDrawn; i++) {
+            auto it = logs.rbegin() + i;
+            auto string = it->c_str();
+            mvwaddstr(logWindow, i + 1, 0, string);
+        }
+    }
+
+    void WorldRenderer::drawStatus() {
+        werase(statusWindow);
+        mvwprintw(statusWindow, 0, 0, "%lu orgs alive", world->getOrganisms().size());
+        mvwaddstr(statusWindow, 1, 0, statusMessage.c_str());
+        std::stringstream ss;
+        if (currentAction & WorldAction::GO_UP) {
+            ss << "u";
+        }
+        if (currentAction & WorldAction::GO_DOWN) {
+            ss << "d";
+        }
+        if (currentAction & WorldAction::GO_LEFT) {
+            ss << "l";
+        }
+        if (currentAction & WorldAction::GO_RIGHT) {
+            ss << "r";
+        }
+        if (currentAction & WorldAction::ABILITY) {
+            ss << "Z";
+        }
+        auto actionText = ss.str();
+        mvwaddstr(statusWindow, 0, COLS - actionText.size() - 1, actionText.c_str());
+    }
+
+    void WorldRenderer::draw() {
+        drawPlayfield();
+        drawLogs();
+        drawStatus();
+        wrefresh(playfieldWindow);
+        wrefresh(statusWindow);
+        wrefresh(logWindow);
+    }
+
+    void WorldRenderer::mainloop() {
+        int input = wgetch(playfieldWindow);
+        processInput(input);
+        draw();
+    }
+
+    WorldRenderer::~WorldRenderer() {
+        endwin();
+    }
+}

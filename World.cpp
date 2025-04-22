@@ -53,7 +53,7 @@ namespace fen::fenworld {
         return height;
     }
 
-    RngUtil<std::mt19937> World::getRng() {
+    RngUtil<std::mt19937>& World::getRng() {
         return rng;
     }
 
@@ -70,8 +70,6 @@ namespace fen::fenworld {
     }
 
     void World::doRound(WorldAction action) {
-        log(LogLevel::DEBUG, "processing dead organisms");
-        processDeadOrganisms();
         log(LogLevel::INFO, "world: starting round");
         std::ranges::sort(organisms, organism::Organism::compareByMoveOrder);
         // copy the organism vector as the original can get changed during iteration due to new organisms being added
@@ -87,6 +85,12 @@ namespace fen::fenworld {
             log(LogLevel::INFO, ss.str());
             organism->action(action);
         }
+        log(LogLevel::DEBUG, "processing dead organisms");
+        processDeadOrganisms();
+    }
+
+    std::shared_ptr<AbstractLogger> World::getLogger() const {
+        return logger;
     }
 
     void World::processDeadOrganisms() {

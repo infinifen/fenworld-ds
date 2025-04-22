@@ -11,7 +11,7 @@ namespace fen::fenworld::organism {
     class Nightshade : public Plant {
     public:
         Nightshade(const XYCoords &position, int age, World &world)
-            : Plant(10, position, age, world, 0.15) {
+            : Plant(10, position, age, world, 0.05) {
         }
 
         std::string name() override;
