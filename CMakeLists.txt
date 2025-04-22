@@ -29,5 +29,7 @@ add_executable(fenworld_cpp main.cpp organism/Organism.cpp organism/Organism.h W
         render/RenderLogger.h
         render/WorldRenderer.cpp
         render/WorldRenderer.h
+        organism/OrganismFactory.cpp
+        organism/OrganismFactory.h
 )
 target_link_libraries(fenworld_cpp ncurses)
