@@ -27,7 +27,7 @@ namespace fen::fenworld::organism {
 
     void Turtle::onCollide(Organism &attacker) {
         if (attacker.getStrength() < 5 && getSpecies() != attacker.getSpecies()) {
-            world.log(LogLevel::INFO, "Turtle reflects the attack.");
+            world.organismLog(LogLevel::INFO, this, "Turtle reflects the attack.");
             attacker.revertPosition();
             return;
         }
@@ -38,7 +38,7 @@ namespace fen::fenworld::organism {
         if (world.getRng().roll(MOVE_PROBABILITY)) {
             return Animal::getPotentialMoves();
         }
-        world.log(LogLevel::INFO, "Turtle not moving this round.");
+        world.organismLog(LogLevel::INFO, this, "Turtle not moving this round.");
         return std::vector<XYCoords>({{getX(), getY()}});
     }
 }

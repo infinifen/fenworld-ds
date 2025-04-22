@@ -8,12 +8,14 @@
 #include "organism/plant_impl/Grass.h"
 #include "organism/plant_impl/Hogweed.h"
 #include "organism/plant_impl/Nightshade.h"
+#include "render/RenderLogger.h"
 
 using namespace fen::fenworld;
 
 int main() {
     std::cout << "Hello, World!" << std::endl;
-    auto world = World(10, 10, std::mt19937(123)); // NOLINT(*-msc51-cpp)
+    auto logger = std::make_shared<render::RenderLogger>();
+    auto world = World(10, 10, std::mt19937(123), std::move(logger)); // NOLINT(*-msc51-cpp)
     new organism::Sheep({0, 0}, 0, world);
     new organism::Sheep({0, 1}, 0, world);
     new organism::Wolf({0, 2}, 0, world);

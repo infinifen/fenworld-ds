@@ -32,12 +32,13 @@ namespace fen::fenworld {
         int width;
         int height;
         RngUtil<std::mt19937> rng;
-        std::unique_ptr<AbstractLogger> logger;
+        std::shared_ptr<AbstractLogger> logger;
 
         void processDeadOrganisms();
+        void log(LogLevel lvl, const std::string& msg);
 
     public:
-        World(int width, int height, std::mt19937&& rng, std::unique_ptr<AbstractLogger>&& logger);
+        World(int width, int height, std::mt19937&& rng, std::shared_ptr<AbstractLogger> logger);
 
         const std::vector<organism::Organism *> &getOrganisms() const;
 
@@ -59,7 +60,7 @@ namespace fen::fenworld {
 
         void draw();
 
-        void log(LogLevel lvl, const std::string &msg);
+        void organismLog(LogLevel lvl, organism::Organism* organism, const std::string &msg);
 
         void registerOrganism(organism::Organism* org);
 

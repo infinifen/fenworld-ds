@@ -7,9 +7,11 @@
 #include <string>
 
 #include "LogLevel.h"
-#include "organism/Organism.h"
 
 namespace fen::fenworld {
+    namespace organism {
+        class Organism;
+    }
 
     class AbstractLogger {
     public:

@@ -38,7 +38,7 @@ namespace fen::fenworld::organism {
 
     void Human::onCollide(Organism &attacker) {
         // skip the animal-specific stuff (reproduction) entirely
-        Organism::onCollide(attacker);
+        Organism::onCollide(attacker); // NOLINT(*-parent-virtual-call)
     }
 
     void Human::action(WorldAction action) {
@@ -57,22 +57,22 @@ namespace fen::fenworld::organism {
         }
         if (action & WorldAction::ABILITY) {
             if (abilityCooldown <= -5) {
-                world.log(LogLevel::INFO, "Using human ability: Magic Elixir");
+                world.organismLog(LogLevel::INFO, this, "Using human ability: Magic Elixir");
                 abilityCooldown = MAX_ABILITY_COOLDOWN;
             } else {
-                world.log(LogLevel::WARNING, "Cannot use human ability; it's on cooldown");
+                world.organismLog(LogLevel::WARNING, this, "Cannot use human ability; it's on cooldown");
             }
         } else {
             abilityCooldown--;
         }
         XYCoords newPos = position + displacement;
         if (!world.isSquareValid(newPos)) {
-            world.log(LogLevel::WARNING,
+            world.organismLog(LogLevel::WARNING, this,
                       "Chosen human movement square is invalid. No movement will be performed this turn.");
             return;
         }
         moveTo(newPos);
         world.findAndResolveCollision(this);
-        Organism::action(action);
+        Organism::action(action); // NOLINT(*-parent-virtual-call)
     }
 }

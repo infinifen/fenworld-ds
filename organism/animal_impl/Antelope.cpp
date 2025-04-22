@@ -48,11 +48,11 @@ namespace fen::fenworld::organism {
         if (world.getRng().roll(RUNAWAY_CHANCE)) {
             auto pos = getPossibleRunawaySpace();
             if (pos) {
-                world.log(LogLevel::INFO, "Antelope evades the attack.");
+                world.organismLog(LogLevel::INFO, this, "Antelope evades the attack.");
                 moveTo(*pos);
                 return;
             }
-            world.log(LogLevel::WARNING, "Antelope has no suitable runaway space.");
+            world.organismLog(LogLevel::WARNING, this, "Antelope has no suitable runaway space.");
         }
         Animal::onCollide(attacker);
     }

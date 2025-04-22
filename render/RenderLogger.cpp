@@ -5,6 +5,7 @@
 #include "RenderLogger.h"
 
 #include <sstream>
+#include "../organism/Organism.h"
 
 namespace fen::fenworld::render {
     const std::vector<std::string> & RenderLogger::get_logs() const {

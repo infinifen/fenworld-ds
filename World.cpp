@@ -14,7 +14,7 @@
 #include "XYCoords.h"
 
 namespace fen::fenworld {
-    World::World(int width, int height, std::mt19937&& rng, std::unique_ptr<AbstractLogger>&& logger) : width(width), height(height), rng(rng), logger(std::move(logger)) {
+    World::World(int width, int height, std::mt19937&& rng, std::shared_ptr<AbstractLogger> logger) : width(width), height(height), rng(rng), logger(logger) {
         this->organisms = std::vector<organism::Organism *>();
     }
 
@@ -97,7 +97,11 @@ namespace fen::fenworld {
     }
 
     void World::log(LogLevel lvl, const std::string &msg) {
-        std::cout << "[" << lvl << "]  " << msg << std::endl;
+        logger->worldLog(lvl, msg);
+    }
+
+    void World::organismLog(LogLevel lvl, organism::Organism *organism, const std::string &msg) {
+        logger->organismLog(lvl, organism, msg);
     }
 
     void World::registerOrganism(organism::Organism *org) {

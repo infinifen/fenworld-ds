@@ -52,7 +52,7 @@ namespace fen::fenworld::organism {
     void Organism::moveTo(XYCoords position) {
         std::stringstream ss;
         ss << name() << " moving: " << getPosition() << " -> " << position;
-        world.log(LogLevel::INFO, ss.str());
+        world.organismLog(LogLevel::INFO, this, ss.str());
 
         this->returnPosition = this->position;
         this->position = position;

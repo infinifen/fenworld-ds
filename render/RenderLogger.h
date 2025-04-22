@@ -4,11 +4,13 @@
 
 #ifndef RENDERLOGGER_H
 #define RENDERLOGGER_H
+#include <vector>
+
 #include "../AbstractLogger.h"
 
 namespace fen::fenworld::render {
 
-    class RenderLogger : AbstractLogger {
+    class RenderLogger : public AbstractLogger {
         std::vector<std::string> logs;
 
     public:

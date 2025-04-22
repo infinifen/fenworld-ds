@@ -19,15 +19,15 @@ namespace fen::fenworld::organism {
     void Plant::seed() {
         std::stringstream ss;
         ss << name() << " on " << getPosition() << " spreading";
-        world.log(LogLevel::INFO, ss.str());
+        world.organismLog(LogLevel::INFO, this, ss.str());
         auto newPlantSpace = getPossibleChildSpace();
         if (!newPlantSpace) {
-            world.log(LogLevel::WARNING, "No possible seed space found, no plant will be spawned!");
+            world.organismLog(LogLevel::WARNING, this, "No possible seed space found, no plant will be spawned!");
             return;
         }
         ss.str("");
         ss << name() << " spawning plant at " << newPlantSpace.value();
-        world.log(LogLevel::INFO, ss.str());
+        world.organismLog(LogLevel::INFO, this, ss.str());
 
         makeChild(newPlantSpace.value());
     }

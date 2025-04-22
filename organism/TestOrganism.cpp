@@ -19,11 +19,11 @@ namespace fen::fenworld::organism {
 
 
     void TestOrganism::action(WorldAction action) {
-        world.log(LogLevel::DEBUG, "test organism action");
+        world.organismLog(LogLevel::DEBUG, this, "test organism action");
     }
 
     void TestOrganism::onCollide(Organism &attacker) {
-        world.log(LogLevel::DEBUG, "test organism collision");
+        world.organismLog(LogLevel::DEBUG, this, "test organism collision");
     }
 
     void TestOrganism::draw() {
@@ -34,6 +34,6 @@ namespace fen::fenworld::organism {
                                                                                                              strength,
                                                                                                              position, age,
                                                                                                              world) {
-        world.log(LogLevel::DEBUG, "test organism constructed woaw");
+        world.organismLog(LogLevel::DEBUG, this, "test organism constructed woaw");
     }
 }
