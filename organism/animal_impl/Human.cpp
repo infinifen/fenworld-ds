@@ -84,4 +84,9 @@ namespace fen::fenworld::organism {
         world.findAndResolveCollision(this);
         Organism::action(action); // NOLINT(*-parent-virtual-call)
     }
+
+    void Human::serialize(std::ostream &os) {
+        os << initiative << " " << strength << " " << age << " " << position.x() << " " << position.y() << " ";
+        os << returnPosition.x() << " " << returnPosition.y() << " " << abilityCooldown << std::endl;
+    }
 }

@@ -37,6 +37,8 @@ namespace fen::fenworld::organism {
         void onCollide(Organism &attacker) override;
 
         void action(WorldAction action) override;
+
+        void serialize(std::ostream &os) override;
     };
 
 }
