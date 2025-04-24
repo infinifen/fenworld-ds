@@ -5,6 +5,7 @@
 #include "WorldRenderer.h"
 
 #include <sstream>
+#include <utility>
 
 #include "RenderLogger.h"
 
@@ -13,7 +14,8 @@ namespace fen::fenworld::render {
                                                                 statusWindow(nullptr), numericArgument(0),
                                                                 scrollAmount(0),
                                                                 roundLogsOnly(false),
-                                                                currentAction(WorldAction::NONE), mode(RendererMode::NORMAL), world(world) {
+                                                                currentAction(WorldAction::NONE), mode(RendererMode::NORMAL), world(std::move(world)),
+                                                                alive(true) {
     }
 
     void WorldRenderer::setup() {
@@ -43,7 +45,7 @@ namespace fen::fenworld::render {
     void WorldRenderer::processInput(int input) {
         switch (input) {
             case ' ':
-                if (currentAction == WorldAction::NONE) {
+                if (alive && currentAction == WorldAction::NONE) {
                     statusMessage = "please specify an action";
                     break;
                 }
@@ -171,6 +173,11 @@ namespace fen::fenworld::render {
         });
 
         if (human == world->getOrganisms().end()) {
+            alive = false;
+            return;
+        }
+
+        if (!alive) {
             mvwaddstr(statusWindow, 2, 0, "You are dead.");
             return;
         }

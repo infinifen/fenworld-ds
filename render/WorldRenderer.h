@@ -25,6 +25,8 @@ namespace fen::fenworld::render {
         bool roundLogsOnly;
         WorldAction currentAction;
         std::string statusMessage;
+        bool alive{};
+
         RendererMode mode;
 
         void increaseNumericArgument(int input);
@@ -40,8 +42,8 @@ namespace fen::fenworld::render {
         void drawStatus();
 
         void draw();
-
     public:
+
         WorldRenderer(std::shared_ptr<World> world);
 
         ~WorldRenderer();
