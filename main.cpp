@@ -23,7 +23,6 @@ using namespace fen::fenworld;
 int main() {
     std::cout << "Hello, World!" << std::endl;
     auto logger = std::make_shared<render::RenderLogger>();
-    auto world = std::make_shared<World>(24, 24, std::mt19937(126223329842398459233), std::move(logger)); // NOLINT(*-msc51-cpp)
     auto fact = organism::OrganismFactory();
     REG_SPECIES("animal.antelope", Antelope);
     REG_SPECIES("animal.sheep", Sheep);
@@ -36,6 +35,7 @@ int main() {
     REG_SPECIES("plant.guarana", Guarana);
     REG_SPECIES("plant.hogweed", Hogweed);
     REG_SPECIES("plant.nightshade", Nightshade);
+    auto world = std::make_shared<World>(24, 24, std::mt19937(12622332984239), std::move(logger), std::move(fact)); // NOLINT(*-msc51-cpp)
     new organism::Sheep({0, 0}, 0, *world);
     new organism::Sheep({0, 1}, 0, *world);
     new organism::Wolf({0, 2}, 0, *world);
@@ -57,7 +57,6 @@ int main() {
     new organism::Hogweed({6, 5}, 0, *world);
     new organism::Human({8, 8}, 0, *world);
     world->serialize(std::cout);
-    return 0;
     auto renderer = std::make_unique<render::WorldRenderer>(world);
     renderer->setup();
     for (;;) {

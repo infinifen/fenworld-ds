@@ -22,8 +22,6 @@ namespace fen::fenworld::organism {
 
         char drawCharacter() override;
 
-        Organism * makeChild(XYCoords pos) override;
-
         void action(WorldAction action) override;
     };
 
@@ -37,10 +35,6 @@ namespace fen::fenworld::organism {
 
     inline char Dandelion::drawCharacter() {
         return 'd';
-    }
-
-    inline Organism * Dandelion::makeChild(XYCoords pos) {
-        return new Dandelion(pos, 0, world);
     }
 
     inline void Dandelion::action(WorldAction action) {

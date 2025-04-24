@@ -19,7 +19,6 @@ namespace fen::fenworld::organism {
 
         char drawCharacter() override;
 
-        Wolf *makeChild(XYCoords pos) override;
     };
 
     inline Wolf::Wolf(const XYCoords &position, int age, World &world)
@@ -41,9 +40,6 @@ namespace fen::fenworld::organism {
         return 'W';
     }
 
-    inline Wolf *Wolf::makeChild(XYCoords pos) {
-        return new Wolf(pos, 0, world);
-    }
 }
 
 #endif //WOLF_H

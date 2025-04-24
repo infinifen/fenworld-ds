@@ -53,7 +53,7 @@ namespace fen::fenworld::organism {
 
         virtual void onCollide(Organism &attacker);
 
-        virtual Organism *makeChild(XYCoords pos) = 0;
+        virtual Organism *makeChild(XYCoords pos);
 
         virtual int getAge() const;
 

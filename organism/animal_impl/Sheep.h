@@ -19,7 +19,6 @@ namespace fen::fenworld::organism {
 
         char drawCharacter() override;
 
-        Sheep *makeChild(XYCoords pos) override;
     };
 
     inline Sheep::Sheep(const XYCoords &position, int age, World &world)
@@ -39,10 +38,6 @@ namespace fen::fenworld::organism {
 
     inline char Sheep::drawCharacter() {
         return 'S';
-    }
-
-    inline Sheep *Sheep::makeChild(XYCoords pos) {
-        return new Sheep(pos, 0, world);
     }
 }
 

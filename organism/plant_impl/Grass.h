@@ -21,8 +21,6 @@ namespace fen::fenworld::organism {
         std::string getSpecies() const override;
 
         char drawCharacter() override;
-
-        Organism* makeChild(XYCoords pos) override;
     };
 
     inline std::string Grass::name() {
@@ -35,10 +33,6 @@ namespace fen::fenworld::organism {
 
     inline char Grass::drawCharacter() {
         return '*';
-    }
-
-    inline Organism* Grass::makeChild(XYCoords pos) {
-        return new Grass(pos, 0, world);
     }
 }
 #endif //GRASS_H

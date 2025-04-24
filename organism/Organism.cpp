@@ -100,4 +100,12 @@ namespace fen::fenworld::organism {
     const XYCoords &Organism::getPosition() const {
         return position;
     }
+
+    Organism *Organism::makeChild(XYCoords pos) {
+        auto org = world.getFact().createOrganism(getSpecies(), pos, 0, world);
+        if (!org) {
+            throw std::runtime_error("makeChild tried to create unregistered organism species");
+        }
+        return *org;
+    }
 }

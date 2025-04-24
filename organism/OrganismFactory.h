@@ -9,7 +9,6 @@
 #include <string>
 #include <unordered_map>
 
-#include "../World.h"
 #include "../XYCoords.h"
 
 namespace fen::fenworld {
@@ -32,9 +31,9 @@ namespace fen::fenworld::organism {
         void registerSpecies(const std::string &species, std::function<Organism *(World &)> &&uninitConstructor, std::function<Organism *(XYCoords,
                                  int, World &)> &&initConstructor);
 
-        std::optional<Organism *> createUnitializedOrganism(std::string species, World &world);
+        std::optional<Organism *> createUnitializedOrganism(const std::string& species, World &world) const;
 
-        std::optional<Organism *> createOrganism(std::string species, XYCoords xy, int age, World &world);
+        std::optional<Organism *> createOrganism(const std::string& species, XYCoords xy, int age, World &world) const;
     };
 }
 

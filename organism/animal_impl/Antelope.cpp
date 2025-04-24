@@ -44,10 +44,6 @@ namespace fen::fenworld::organism {
         return 'A';
     }
 
-    Organism *Antelope::makeChild(XYCoords pos) {
-        return new Antelope(pos, 0, world);
-    }
-
     void Antelope::onCollide(Organism &attacker) {
         if (world.getRng().roll(RUNAWAY_CHANCE)) {
             auto pos = getPossibleRunawaySpace();

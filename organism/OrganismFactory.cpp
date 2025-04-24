@@ -14,7 +14,7 @@ namespace fen::fenworld::organism {
                                              std::pair(uninitConstructor, initConstructor));
     }
 
-    std::optional<Organism *> OrganismFactory::createUnitializedOrganism(std::string species, World &world) {
+    std::optional<Organism *> OrganismFactory::createUnitializedOrganism(const std::string& species, World &world) const {
         auto lambda_location = speciesConstructors.find(species);
         if (lambda_location == speciesConstructors.end()) {
             return std::nullopt;
@@ -22,7 +22,7 @@ namespace fen::fenworld::organism {
         return lambda_location->second.first(world);
     }
 
-    std::optional<Organism *> OrganismFactory::createOrganism(std::string species, XYCoords xy, int age, World &world) {
+    std::optional<Organism *> OrganismFactory::createOrganism(const std::string& species, XYCoords xy, int age, World &world) const {
         auto lambda_location = speciesConstructors.find(species);
         if (lambda_location == speciesConstructors.end()) {
             return std::nullopt;

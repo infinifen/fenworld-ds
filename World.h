@@ -21,6 +21,7 @@ namespace fen::fenworld {
 
 #include "organism/Organism.h"
 #include "XYCoords.h"
+#include "organism/OrganismFactory.h"
 #include <optional>
 #include <random>
 
@@ -33,6 +34,9 @@ namespace fen::fenworld {
         int height;
         RngUtil<std::mt19937> rng;
         std::shared_ptr<AbstractLogger> logger;
+        organism::OrganismFactory fact;
+    public:
+        const organism::OrganismFactory &getFact() const;
 
     public:
         std::shared_ptr<AbstractLogger> getLogger() const;
@@ -42,7 +46,7 @@ namespace fen::fenworld {
         void log(LogLevel lvl, const std::string& msg);
 
     public:
-        World(int width, int height, std::mt19937&& rng, std::shared_ptr<AbstractLogger> logger);
+        World(int width, int height, std::mt19937&& rng, std::shared_ptr<AbstractLogger> logger, organism::OrganismFactory&& fact);
         World() = delete;
 
         const std::vector<organism::Organism *> &getOrganisms() const;

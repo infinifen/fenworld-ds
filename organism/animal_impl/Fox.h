@@ -19,7 +19,6 @@ namespace fen::fenworld::organism {
 
         char drawCharacter() override;
 
-        Organism *makeChild(XYCoords pos) override;
 
     protected:
         std::vector<XYCoords> getPotentialMoves() override;

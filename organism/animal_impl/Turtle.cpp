@@ -25,10 +25,6 @@ namespace fen::fenworld::organism {
         return 'T';
     }
 
-    Organism * Turtle::makeChild(XYCoords pos) {
-        return new Turtle(pos, 0, world);
-    }
-
     void Turtle::onCollide(Organism &attacker) {
         if (attacker.getStrength() < 5 && getSpecies() != attacker.getSpecies()) {
             world.organismLog(LogLevel::INFO, this, "Turtle reflects the attack.");

@@ -22,10 +22,6 @@ namespace fen::fenworld::organism {
         return 'F';
     }
 
-    Organism * Fox::makeChild(XYCoords pos) {
-        return new Fox(pos, 0, world);
-    }
-
     std::vector<XYCoords> Fox::getPotentialMoves() {
         auto moves = Animal::getPotentialMoves();
         std::erase_if(moves, [&](XYCoords& xy) {

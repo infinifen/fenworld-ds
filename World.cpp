@@ -10,12 +10,14 @@
 #include <format>
 #include <functional>
 #include <sstream>
+#include <utility>
 
 #include "LogLevel.h"
 #include "XYCoords.h"
 
 namespace fen::fenworld {
-    World::World(int width, int height, std::mt19937&& rng, std::shared_ptr<AbstractLogger> logger) : width(width), height(height), rng(rng), logger(logger) {
+    World::World(int width, int height, std::mt19937&& rng, std::shared_ptr<AbstractLogger> logger, organism::OrganismFactory&& fact)
+                : width(width), height(height), rng(rng), logger(std::move(logger)), fact(fact) {
         this->organisms = std::vector<organism::Organism *>();
     }
 
@@ -143,5 +145,9 @@ namespace fen::fenworld {
             os << "organism " << organism->getSpecies() << std::endl;
             organism->serialize(os);
         }
+    }
+
+    const organism::OrganismFactory &World::getFact() const {
+        return fact;
     }
 }

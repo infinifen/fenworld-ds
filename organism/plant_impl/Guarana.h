@@ -23,8 +23,6 @@ namespace fen::fenworld::organism {
 
         char drawCharacter() override;
 
-        Organism * makeChild(XYCoords pos) override;
-
         void onCollide(Organism &attacker) override;
 
         static const inline int GUARANA_STRENGTH_INCREASE = 3;
@@ -40,10 +38,6 @@ namespace fen::fenworld::organism {
 
     inline char Guarana::drawCharacter() {
         return 'g';
-    }
-
-    inline Organism * Guarana::makeChild(XYCoords pos) {
-        return new Guarana(pos, 0, world);
     }
 
     inline void Guarana::onCollide(Organism &attacker) {

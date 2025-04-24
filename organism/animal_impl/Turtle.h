@@ -21,8 +21,6 @@ namespace fen::fenworld::organism {
 
         char drawCharacter() override;
 
-        Organism *makeChild(XYCoords pos) override;
-
         void onCollide(Organism &attacker) override;
 
     protected:

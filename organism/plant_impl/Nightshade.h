@@ -9,7 +9,7 @@
 namespace fen::fenworld::organism {
 
     class Nightshade : public Plant {
-        static const inline int SEED_PROBABLIITY = 0.05;
+        static const inline float SEED_PROBABLIITY = 0.05;
     public:
         Nightshade(const XYCoords &position, int age, World &world)
             : Plant(10, position, age, world, SEED_PROBABLIITY) {
@@ -24,8 +24,6 @@ namespace fen::fenworld::organism {
 
         char drawCharacter() override;
 
-        Organism * makeChild(XYCoords pos) override;
-
         void onCollide(Organism &attacker) override;
     };
 
@@ -39,10 +37,6 @@ namespace fen::fenworld::organism {
 
     inline char Nightshade::drawCharacter() {
         return 'x';
-    }
-
-    inline Organism * Nightshade::makeChild(XYCoords pos) {
-        return new Nightshade(pos, 0, world);
     }
 
     inline void Nightshade::onCollide(Organism &attacker) {

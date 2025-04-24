@@ -25,8 +25,6 @@ namespace fen::fenworld::organism {
             strength = 99;
         }
 
-        inline Organism * makeChild(XYCoords pos) override;
-
         void action(WorldAction action) override;
 
         char drawCharacter() override;
@@ -38,10 +36,6 @@ namespace fen::fenworld::organism {
 
     inline std::string Hogweed::getSpecies() const {
         return "plant.hogweed";
-    }
-
-    inline Organism * Hogweed::makeChild(XYCoords pos) {
-        return new Hogweed(pos, 0, world);
     }
 
     inline void Hogweed::action(WorldAction action) {
