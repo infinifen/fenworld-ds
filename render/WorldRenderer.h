@@ -10,7 +10,7 @@
 
 namespace fen::fenworld::render {
     class WorldRenderer {
-        enum class RendererMode {NORMAL, INSPECT};
+        enum class RendererMode {NORMAL, INSPECT, EXIT};
 
         const static inline int STATUS_HEIGHT = 3;
 
@@ -25,7 +25,7 @@ namespace fen::fenworld::render {
         bool roundLogsOnly;
         WorldAction currentAction;
         std::string statusMessage;
-        bool alive{};
+        bool alive;
 
         RendererMode mode;
 
@@ -44,13 +44,13 @@ namespace fen::fenworld::render {
         void draw();
     public:
 
-        WorldRenderer(std::shared_ptr<World> world);
+        explicit WorldRenderer(std::shared_ptr<World> world);
 
         ~WorldRenderer();
 
         void setup();
 
-        void act();
+        bool act();
     };
 }
 

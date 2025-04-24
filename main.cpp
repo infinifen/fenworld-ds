@@ -35,7 +35,7 @@ int main() {
     REG_SPECIES("plant.guarana", Guarana);
     REG_SPECIES("plant.hogweed", Hogweed);
     REG_SPECIES("plant.nightshade", Nightshade);
-    auto world = std::make_shared<World>(24, 24, std::mt19937(12622332984239), std::move(logger), std::move(fact)); // NOLINT(*-msc51-cpp)
+    auto world = std::make_shared<World>(24, 24, std::mt19937(12622312984239), std::move(logger), std::move(fact)); // NOLINT(*-msc51-cpp)
     new organism::Sheep({0, 0}, 0, *world);
     new organism::Sheep({0, 1}, 0, *world);
     new organism::Wolf({0, 2}, 0, *world);
@@ -60,7 +60,7 @@ int main() {
     auto renderer = std::make_unique<render::WorldRenderer>(world);
     renderer->setup();
     for (;;) {
-        renderer->act();
+        if (!renderer->act()) break;
     }
 
     return 0;

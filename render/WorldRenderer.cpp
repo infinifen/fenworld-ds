@@ -57,7 +57,7 @@ namespace fen::fenworld::render {
 
             case 'q':
                 // todo: do this more gracefully
-                exit(EXIT_SUCCESS);
+                mode = RendererMode::EXIT;
                 break;
 
             case '0':
@@ -219,10 +219,11 @@ namespace fen::fenworld::render {
         wrefresh(logWindow);
     }
 
-    void WorldRenderer::act() {
+    bool WorldRenderer::act() {
         int input = wgetch(playfieldWindow);
         processInput(input);
         draw();
+        return mode != RendererMode::EXIT;
     }
 
     WorldRenderer::~WorldRenderer() {
