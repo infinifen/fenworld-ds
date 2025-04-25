@@ -10,7 +10,7 @@
 
 namespace fen::fenworld::render {
     class WorldRenderer {
-        enum class RendererMode {NORMAL, INSPECT, EXIT};
+        enum class RendererMode {NORMAL, INSPECT, COMMAND, EXIT};
 
         const static inline int STATUS_HEIGHT = 3;
 
@@ -21,6 +21,7 @@ namespace fen::fenworld::render {
         WINDOW* statusWindow;
 
         int numericArgument;
+        std::string commandBuf;
         int scrollAmount;
         bool roundLogsOnly;
         WorldAction currentAction;
@@ -30,6 +31,12 @@ namespace fen::fenworld::render {
         RendererMode mode;
 
         void increaseNumericArgument(int input);
+
+        void loadWorld(std::string filename);
+
+        void doCommand();
+
+        void processCommandModeInput(int input);
 
         void processInput(int input);
 

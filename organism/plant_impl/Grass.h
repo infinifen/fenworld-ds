@@ -10,10 +10,10 @@ namespace fen::fenworld::organism {
     class Grass final : public Plant {
     public:
         Grass(const XYCoords &position, int age, World &world)
-            : Plant(0, position, age, world, 0.4) {
+            : Plant(0, position, age, world, 0.2) {
         }
 
-        explicit Grass(World& world): Plant(world, 0.4) {
+        explicit Grass(World& world): Plant(world, 0.2) {
         }
 
         std::string name() override;

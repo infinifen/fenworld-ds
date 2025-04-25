@@ -44,6 +44,10 @@ namespace fen::fenworld {
         const organism::OrganismFactory &getFact() const;
         std::shared_ptr<AbstractLogger> getLogger() const;
         World(int width, int height, std::mt19937&& rng, std::shared_ptr<AbstractLogger>& logger, organism::OrganismFactory&& fact);
+
+        // World(const World &other);
+
+        World(World&& other) noexcept;
         World() = delete;
         ~World();
 
@@ -79,7 +83,9 @@ namespace fen::fenworld {
 
         const std::string randomSpecies();
 
-        static World deserialize(std::istream& is, std::shared_ptr<AbstractLogger> logger, organism::OrganismFactory&& factory);
+        static std::shared_ptr<World> deserialize(std::istream &is, std::shared_ptr<AbstractLogger> logger,
+                                                  organism::OrganismFactory&& factory);
+        static std::shared_ptr<World> deserialize(std::istream &is, World oldWorld);
     };
 } // fenworld
 

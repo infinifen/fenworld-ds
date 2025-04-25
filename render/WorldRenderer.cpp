@@ -4,9 +4,11 @@
 
 #include "WorldRenderer.h"
 
+#include <fstream>
 #include <sstream>
 #include <utility>
 
+#include "author.h"
 #include "RenderLogger.h"
 
 namespace fen::fenworld::render {
@@ -14,7 +16,8 @@ namespace fen::fenworld::render {
                                                                 statusWindow(nullptr), numericArgument(0),
                                                                 scrollAmount(0),
                                                                 roundLogsOnly(false),
-                                                                currentAction(WorldAction::NONE), mode(RendererMode::NORMAL), world(std::move(world)),
+                                                                currentAction(WorldAction::NONE),
+                                                                mode(RendererMode::NORMAL), world(std::move(world)),
                                                                 alive(true) {
     }
 
@@ -42,7 +45,118 @@ namespace fen::fenworld::render {
         statusMessage = ss.str();
     }
 
+    void WorldRenderer::loadWorld(std::string filename) {
+        std::fstream file(filename.c_str(), std::ios::in);
+        if (file.bad() || file.fail()) {
+            statusMessage = "load failed";
+            return;
+        }
+        auto newWorld = World::deserialize(file, std::move(*world));
+        world = newWorld;
+        file.close();
+        statusMessage = "loaded";
+    }
+
+    void WorldRenderer::doCommand() {
+        auto split = std::views::split(commandBuf, ' ');
+        std::vector<std::string> args;
+        for (auto arg: split) {
+            args.push_back(std::string{arg.begin(), arg.end()});
+        }
+        if (args.empty()) return;
+
+        if (args[0] == "q") {
+            mode = RendererMode::EXIT;
+            return;
+        }
+
+        if (args[0] == "load" || args[0] == "e") {
+            if (args.size() < 2) {
+                statusMessage = "No filename provided";
+                return;
+            }
+            auto &filename = args[1];
+            loadWorld(filename);
+        } else if (args[0] == "save" || args[0] == "w") {
+            if (args.size() < 2) {
+                statusMessage = "No filename provided";
+                return;
+            }
+            auto &filename = args[1];
+            std::fstream file(filename, std::ios::out);
+            world->serialize(file);
+            if (file.bad() || file.fail()) {
+                statusMessage = "save failed";
+            } else {
+                statusMessage = "saved";
+            }
+            file.close();
+        } else if (args[0] == "resize") {
+            if (args.size() < 3) {
+                statusMessage = "not enough args (:resize width height)";
+                return;
+            }
+
+            int width, height;
+            try {
+                width = std::stoi(args[1]);
+                height = std::stoi(args[2]);
+            } catch (const std::exception &e) {
+                statusMessage = e.what();
+                return;
+            }
+            if (width < 2 || height < 2) {
+                statusMessage = "too small";
+                return;
+            }
+
+            auto rng = world->getRng().getRng();
+            auto logger = world->getLogger();
+            auto fact = organism::OrganismFactory(world->getFact());
+            world = std::make_shared<World>(width, height, std::move(rng), logger, std::move(fact));
+            wbkgd(playfieldWindow, ' ');
+            wclear(playfieldWindow);
+            wclear(logWindow);
+            wrefresh(playfieldWindow);
+            wrefresh(logWindow);
+            int logHeight = getmaxy(logWindow);
+            wresize(logWindow, logHeight, COLS - width - 3);
+            mvwin(logWindow, 0, width + 3);
+            wresize(playfieldWindow, height + 2, width + 2);
+            wbkgd(playfieldWindow, '.');
+            alive = true;
+            statusMessage = "world resized and reset";
+        } else {
+            statusMessage = "unknown ex command";
+        }
+    }
+
+    void WorldRenderer::processCommandModeInput(int input) {
+        switch (input) {
+            case KEY_BACKSPACE:
+                if (!commandBuf.empty()) commandBuf.pop_back();
+                break;
+            case KEY_ENTER:
+            case '\n':
+                doCommand();
+                // ReSharper disable once CppDFAConstantConditions (false positive)
+                if (mode == RendererMode::COMMAND)
+                    mode = RendererMode::NORMAL;
+                break;
+            case '\t':
+                statusMessage = "escaped from command mode";
+                mode = RendererMode::NORMAL;
+            default:
+                commandBuf.push_back((char) input);
+        }
+    }
+
     void WorldRenderer::processInput(int input) {
+        if (mode == RendererMode::COMMAND) {
+            processCommandModeInput(input);
+            return;
+        }
+
         switch (input) {
             case ' ':
                 if (alive && currentAction == WorldAction::NONE) {
@@ -53,10 +167,7 @@ namespace fen::fenworld::render {
                     world->doRound(currentAction);
                 statusMessage = "executed turn";
                 numericArgument = 0;
-                break;
-
-            case 'q':
-                mode = RendererMode::EXIT;
+                scrollAmount = 0;
                 break;
 
             case '0':
@@ -117,6 +228,7 @@ namespace fen::fenworld::render {
                 world->randomize(std::clamp(0.01, numericArgument / 100.0, 0.95));
                 statusMessage = "Made a new random world";
                 numericArgument = 0;
+                alive = true;
                 break;
 
             case '\t':
@@ -143,7 +255,13 @@ namespace fen::fenworld::render {
                 statusMessage = "scroll set";
                 break;
 
+            case ':':
+                commandBuf.clear();
+                mode = RendererMode::COMMAND;
+                statusMessage = ":";
+
             default:
+                if (isascii(input)) break;
                 statusMessage = "unknown command";
                 numericArgument = 0;
         }
@@ -180,7 +298,6 @@ namespace fen::fenworld::render {
 
         if (human == world->getOrganisms().end()) {
             alive = false;
-            return;
         }
 
         if (!alive) {
@@ -193,8 +310,15 @@ namespace fen::fenworld::render {
 
     void WorldRenderer::drawStatus() {
         werase(statusWindow);
-        mvwprintw(statusWindow, 0, 0, "%lu orgs alive", world->getOrganisms().size());
-        mvwaddstr(statusWindow, 1, 0, statusMessage.c_str());
+        mvwprintw(statusWindow, 0, 0, "%lu orgs alive " AUTHOR_TEXT, world->getOrganisms().size());
+        if (mode == RendererMode::NORMAL) {
+            mvwaddstr(statusWindow, 1, 0, statusMessage.c_str());
+        }
+        if (mode == RendererMode::COMMAND) {
+            mvwaddch(statusWindow, 1, 0, ':');
+            waddstr(statusWindow, commandBuf.c_str());
+        }
+
         std::stringstream ss;
         if (currentAction & WorldAction::GO_UP) {
             ss << "u";
@@ -220,6 +344,11 @@ namespace fen::fenworld::render {
         drawPlayfield();
         drawLogs();
         drawStatus();
+        if (mode == RendererMode::COMMAND) {
+            curs_set(1);
+        } else {
+            curs_set(0);
+        }
         wrefresh(playfieldWindow);
         wrefresh(statusWindow);
         wrefresh(logWindow);

@@ -5,13 +5,22 @@
 #include "OrganismFactory.h"
 
 #include <optional>
+#include <ranges>
 
 namespace fen::fenworld::organism {
+    bool OrganismFactory::isSpawnable(std::string &species) {
+        return !unspawnableSpecies.contains(species);
+    }
+
     void OrganismFactory::registerSpecies(const std::string &species,
                                           std::function<Organism *(World &)> &&uninitConstructor,
-                                          std::function<Organism *(XYCoords, int, World &)> &&initConstructor) {
+                                          std::function<Organism *(XYCoords, int, World &)> &&initConstructor,
+                                          bool canBeSpawned) {
         speciesConstructors.insert_or_assign(std::string(species),
                                              std::pair(uninitConstructor, initConstructor));
+        if (!canBeSpawned) {
+            unspawnableSpecies.insert(species);
+        }
     }
 
     std::optional<Organism *> OrganismFactory::createUnitializedOrganism(const std::string& species, World &world) const {
@@ -34,7 +43,13 @@ namespace fen::fenworld::organism {
         return speciesConstructors.size();
     }
 
-    decltype(std::views::keys(OrganismFactory::speciesConstructors))  OrganismFactory::registeredSpecies() {
-        return std::views::keys(speciesConstructors);
+    const std::vector<std::string> OrganismFactory::registeredSpecies() const {
+        auto keys = std::views::keys(speciesConstructors);
+        return std::vector<std::string>{keys.begin(), keys.end()};
+    }
+
+    const std::vector<std::string> OrganismFactory::registeredSpawnableSpecies() const {
+        auto keys = std::views::keys(speciesConstructors) | std::views::filter([&](auto& a) {return !unspawnableSpecies.contains(a);});
+        return std::vector<std::string>{keys.begin(), keys.end()};
     }
 }

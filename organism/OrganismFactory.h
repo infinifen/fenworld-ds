@@ -9,6 +9,7 @@
 #include <string>
 #include <unordered_map>
 #include <ranges>
+#include <set>
 
 #include "../XYCoords.h"
 
@@ -23,24 +24,27 @@ namespace fen::fenworld::organism {
         std::unordered_map<std::string,
             std::pair<std::function<Organism*(World &)>,
                 std::function<Organism*(XYCoords, int, World &)> > > speciesConstructors;
+        std::set<std::string> unspawnableSpecies;
+        bool isSpawnable(std::string &species);
 
     public:
         OrganismFactory() = default;
 
         ~OrganismFactory() = default;
 
-        void registerSpecies(const std::string &species, std::function<Organism *(World &)> &&uninitConstructor, std::function<Organism *(XYCoords,
-                                 int, World &)> &&initConstructor);
+        void registerSpecies(const std::string &species, std::function<Organism *(World &)> &&uninitConstructor,
+                             std::function<Organism *(XYCoords,
+                                                      int, World &)> &&initConstructor, bool canBeSpawned);
 
-        std::optional<Organism *> createUnitializedOrganism(const std::string& species, World &world) const;
+        std::optional<Organism *> createUnitializedOrganism(const std::string &species, World &world) const;
 
-        std::optional<Organism *> createOrganism(const std::string& species, XYCoords xy, int age, World &world) const;
+        std::optional<Organism *> createOrganism(const std::string &species, XYCoords xy, int age, World &world) const;
 
         size_t speciesCount() const;
 
-        decltype(std::views::keys(speciesConstructors)) registeredSpecies();
+        const std::vector<std::string> registeredSpecies() const;
 
-        const std::string& randomSpecies();
+        const std::vector<std::string> registeredSpawnableSpecies() const;
     };
 }
 

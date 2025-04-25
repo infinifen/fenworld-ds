@@ -24,6 +24,13 @@ namespace fen::fenworld {
         this->logger = logger;
     }
 
+    World::World(World &&other) noexcept: width(other.width), height(other.height), rng(RngUtil<std::mt19937>(other.rng.getRng())),
+                                          logger(std::move(other.logger)), fact(std::move(other.fact)),
+                                          organisms(std::move(other.organisms)), deadOrganisms(std::move(other.deadOrganisms))
+    {
+
+    }
+
     std::optional<organism::Organism *> World::findAt(XYCoords xy) {
         return findAt(xy, [&](auto _) { return true; });
     }
@@ -179,19 +186,16 @@ namespace fen::fenworld {
     }
 
     const std::string World::randomSpecies() {
-        int nSpecies = fact.speciesCount();
-        int idx = std::uniform_int_distribution<>(0, nSpecies - 1)(rng.getRng());
-        auto regSpecies = fact.registeredSpecies();
-        auto x = std::ranges::next(regSpecies.begin(), idx);
-        return *x;
+        auto species = fact.registeredSpawnableSpecies();
+        return rng.randomFromVec(species);
     }
 
     const organism::OrganismFactory &World::getFact() const {
         return fact;
     }
 
-    World World::deserialize(std::istream &is, std::shared_ptr<AbstractLogger> logger,
-                             organism::OrganismFactory &&factory) {
+    std::shared_ptr<World> World::deserialize(std::istream &is, std::shared_ptr<AbstractLogger> logger,
+                                              organism::OrganismFactory &&factory) {
         int newWidth = 0, newHeight = 0, requiredWorldParameters = 3;
         std::mt19937 newRng;
         while (requiredWorldParameters > 0) {
@@ -216,10 +220,14 @@ namespace fen::fenworld {
                 throw std::runtime_error("can't add organism before world init");
             }
         }
-        World world = World(newWidth, newHeight, std::move(newRng), logger, std::move(factory));
-        world.deserializeOrganisms(is);
+        auto world = std::make_shared<World>(newWidth, newHeight, std::move(newRng), logger, std::move(factory));
+        world->deserializeOrganisms(is);
 
         return world;
+    }
+
+    std::shared_ptr<World> World::deserialize(std::istream &is, World oldWorld) {
+        return deserialize(is, oldWorld.logger, std::move(oldWorld.fact));
     }
 
     void World::deserializeOrganisms(std::istream &is) {
