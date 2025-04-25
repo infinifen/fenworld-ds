@@ -23,7 +23,7 @@ using namespace fen::fenworld;
 
 int main() {
     std::cout << "Hello, World!" << std::endl;
-    auto logger = std::make_shared<render::RenderLogger>();
+    std::shared_ptr<AbstractLogger> logger = std::make_shared<render::RenderLogger>();
     auto fact = organism::OrganismFactory();
     REG_SPECIES("animal.antelope", Antelope);
     REG_SPECIES("animal.sheep", Sheep);
@@ -61,8 +61,9 @@ int main() {
     std::stringstream ss;
     world->serialize(std::cout);
     world->serialize(ss);
-    auto world2 = World::deserialize(ss, logger, std::move(fact2));
-    auto world2ptr = std::make_shared<World>(std::move(world2));
+    auto logger2 = std::make_shared<render::RenderLogger>();
+    auto world2 = World::deserialize(ss, logger2, std::move(fact2));
+    auto world2ptr = std::make_shared<World>(world2);
     auto renderer = std::make_unique<render::WorldRenderer>(world2ptr);
     renderer->setup();
     for (;;) {

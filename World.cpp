@@ -16,9 +16,10 @@
 #include "XYCoords.h"
 
 namespace fen::fenworld {
-    World::World(int width, int height, std::mt19937&& rng, std::shared_ptr<AbstractLogger> logger, organism::OrganismFactory&& fact)
-                : width(width), height(height), rng(rng), logger(std::move(logger)), fact(fact) {
+    World::World(int width, int height, std::mt19937&& rng, std::shared_ptr<AbstractLogger>& logger, organism::OrganismFactory&& fact)
+                : width(width), height(height), rng(rng), fact(fact) {
         this->organisms = std::vector<organism::Organism *>();
+        this->logger = logger;
     }
 
     std::optional<organism::Organism *> World::findAt(XYCoords xy) {
@@ -176,7 +177,7 @@ namespace fen::fenworld {
                 throw std::runtime_error("can't add organism before world init");
             }
         }
-        World world = World(newWidth, newHeight, std::move(newRng), std::move(logger), std::move(factory));
+        World world = World(newWidth, newHeight, std::move(newRng), logger, std::move(factory));
         world.deserializeOrganisms(is);
 
         return world;
@@ -199,8 +200,10 @@ namespace fen::fenworld {
 
 
             std::string line;
+            is.ignore();
             std::getline(is, line);
             std::stringstream lss = std::stringstream(line);
+            lss.seekg(0, std::ios::beg);
             maybeOrg.value()->deserialize(lss);
             registerOrganism(*maybeOrg);
         }

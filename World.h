@@ -43,7 +43,7 @@ namespace fen::fenworld {
     public:
         const organism::OrganismFactory &getFact() const;
         std::shared_ptr<AbstractLogger> getLogger() const;
-        World(int width, int height, std::mt19937&& rng, std::shared_ptr<AbstractLogger> logger, organism::OrganismFactory&& fact);
+        World(int width, int height, std::mt19937&& rng, std::shared_ptr<AbstractLogger>& logger, organism::OrganismFactory&& fact);
         World() = delete;
 
         const std::vector<organism::Organism *> &getOrganisms() const;
