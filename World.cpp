@@ -14,10 +14,12 @@
 
 #include "LogLevel.h"
 #include "XYCoords.h"
+#include "organism/animal_impl/Human.h"
 
 namespace fen::fenworld {
-    World::World(int width, int height, std::mt19937&& rng, std::shared_ptr<AbstractLogger>& logger, organism::OrganismFactory&& fact)
-                : width(width), height(height), rng(rng), fact(fact) {
+    World::World(int width, int height, std::mt19937 &&rng, std::shared_ptr<AbstractLogger> &logger,
+                 organism::OrganismFactory &&fact)
+        : width(width), height(height), rng(rng), fact(fact) {
         this->organisms = std::vector<organism::Organism *>();
         this->logger = logger;
     }
@@ -57,12 +59,18 @@ namespace fen::fenworld {
         return height;
     }
 
-    RngUtil<std::mt19937>& World::getRng() {
+    RngUtil<std::mt19937> &World::getRng() {
         return rng;
     }
 
     int World::getWidth() const {
         return width;
+    }
+
+    World::~World() {
+        for (auto o : organisms) {
+            delete o;
+        }
     }
 
     const std::vector<organism::Organism *> &World::getOrganisms() const {
@@ -139,23 +147,54 @@ namespace fen::fenworld {
         }
     }
 
+    void World::randomize(float fillFactor) {
+        for (auto organism: organisms) {
+            delete organism;
+        }
+        organisms.clear();
+        std::set<XYCoords> freeSquares;
+        for (int i = 0; i < this->width; i++) {
+            for (int j = 0; j < this->height; j++) {
+                freeSquares.insert({i, j});
+            }
+        }
+        int squaresToFill = width * height * fillFactor;
+        std::vector<XYCoords> randomSquares;
+        std::ranges::sample(freeSquares, std::back_inserter(randomSquares), squaresToFill, rng.getRng());
+        // reserve last square for human
+        for (auto xy: randomSquares | std::views::take(randomSquares.size() - 1)) {
+            auto species = randomSpecies();
+            fact.createOrganism(species, xy, 0, *this);
+        }
+        new organism::Human(randomSquares.back(), 0, *this);
+    }
+
     void World::serialize(std::ostream &os) {
         os << "rng " << rng.getRng() << std::endl;
-        os << "width " << width  << std::endl << "height " << height << std::endl;
+        os << "width " << width << std::endl << "height " << height << std::endl;
         for (auto organism: organisms) {
             os << "organism " << organism->getSpecies() << std::endl;
             organism->serialize(os);
         }
     }
 
+    const std::string World::randomSpecies() {
+        int nSpecies = fact.speciesCount();
+        int idx = std::uniform_int_distribution<>(0, nSpecies - 1)(rng.getRng());
+        auto regSpecies = fact.registeredSpecies();
+        auto x = std::ranges::next(regSpecies.begin(), idx);
+        return *x;
+    }
+
     const organism::OrganismFactory &World::getFact() const {
         return fact;
     }
 
-     World World::deserialize(std::istream& is, std::shared_ptr<AbstractLogger> logger, organism::OrganismFactory&& factory) {
+    World World::deserialize(std::istream &is, std::shared_ptr<AbstractLogger> logger,
+                             organism::OrganismFactory &&factory) {
         int newWidth = 0, newHeight = 0, requiredWorldParameters = 3;
         std::mt19937 newRng;
-        while(requiredWorldParameters > 0) {
+        while (requiredWorldParameters > 0) {
             std::string directive;
             is >> directive;
             if (directive == "width") {
@@ -183,7 +222,7 @@ namespace fen::fenworld {
         return world;
     }
 
-    void World::deserializeOrganisms(std::istream& is) {
+    void World::deserializeOrganisms(std::istream &is) {
         while (!is.eof()) {
             std::string directive;
             is >> directive;

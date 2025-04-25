@@ -45,6 +45,7 @@ namespace fen::fenworld {
         std::shared_ptr<AbstractLogger> getLogger() const;
         World(int width, int height, std::mt19937&& rng, std::shared_ptr<AbstractLogger>& logger, organism::OrganismFactory&& fact);
         World() = delete;
+        ~World();
 
         const std::vector<organism::Organism *> &getOrganisms() const;
 
@@ -72,7 +73,11 @@ namespace fen::fenworld {
 
         void findAndResolveCollision(organism::Organism * animal);
 
+        void randomize(float fillFactor);
+
         void serialize(std::ostream& os);
+
+        const std::string randomSpecies();
 
         static World deserialize(std::istream& is, std::shared_ptr<AbstractLogger> logger, organism::OrganismFactory&& factory);
     };

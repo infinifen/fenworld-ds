@@ -8,6 +8,7 @@
 #include <optional>
 #include <string>
 #include <unordered_map>
+#include <ranges>
 
 #include "../XYCoords.h"
 
@@ -34,6 +35,12 @@ namespace fen::fenworld::organism {
         std::optional<Organism *> createUnitializedOrganism(const std::string& species, World &world) const;
 
         std::optional<Organism *> createOrganism(const std::string& species, XYCoords xy, int age, World &world) const;
+
+        size_t speciesCount() const;
+
+        decltype(std::views::keys(speciesConstructors)) registeredSpecies();
+
+        const std::string& randomSpecies();
     };
 }
 

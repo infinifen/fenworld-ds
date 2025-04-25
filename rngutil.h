@@ -4,8 +4,12 @@
 
 #ifndef RNGUTIL_H
 #define RNGUTIL_H
+#include <algorithm>
+#include <iostream>
 #include <random>
 #include <vector>
+
+#include "organism/OrganismFactory.h"
 
 template <typename RNG>
 class RngUtil {

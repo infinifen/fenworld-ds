@@ -25,6 +25,7 @@ namespace fen::fenworld {
         void setY(int y);
 
         bool operator==(const XYCoords & xy) const = default;
+        bool operator<(const XYCoords & xy) const;
 
         XYCoords(std::pair<int, int> pair1);
         XYCoords(std::pair<int, int> &&xy);

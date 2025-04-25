@@ -18,7 +18,7 @@ namespace fen::fenworld::organism {
     }
 
     std::string Turtle::getSpecies() const {
-        return "Turtle";
+        return "animal.turtle";
     }
 
     char Turtle::drawCharacter() {

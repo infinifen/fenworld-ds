@@ -56,7 +56,6 @@ namespace fen::fenworld::render {
                 break;
 
             case 'q':
-                // todo: do this more gracefully
                 mode = RendererMode::EXIT;
                 break;
 
@@ -111,6 +110,13 @@ namespace fen::fenworld::render {
 
             case 'z':
                 currentAction ^= WorldAction::ABILITY;
+                break;
+
+            case 'R':
+                if (numericArgument == 0) numericArgument = 15;
+                world->randomize(std::clamp(0.01, numericArgument / 100.0, 0.95));
+                statusMessage = "Made a new random world";
+                numericArgument = 0;
                 break;
 
             case '\t':
@@ -227,6 +233,10 @@ namespace fen::fenworld::render {
     }
 
     WorldRenderer::~WorldRenderer() {
+        delwin(statusWindow);
+        delwin(playfieldWindow);
+        delwin(logWindow);
+        delwin(stdscr);
         endwin();
     }
 }

@@ -32,6 +32,10 @@ namespace fen::fenworld {
         this->_y = y;
     }
 
+    bool XYCoords::operator<(const XYCoords &xy) const {
+        return _x < xy._x || _x == xy._x && _y < xy._y;
+    }
+
     XYCoords::XYCoords(std::pair<int, int> xy) : _x(xy.first), _y(xy.second) {}
     XYCoords::XYCoords(std::pair<int, int>&& xy) : _x(xy.first), _y(xy.second) {}
     XYCoords::XYCoords(int x, int y) : _x(x), _y(y) {}

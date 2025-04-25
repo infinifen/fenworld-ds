@@ -29,4 +29,12 @@ namespace fen::fenworld::organism {
         }
         return lambda_location->second.second(xy, age, world);
     }
+
+    size_t OrganismFactory::speciesCount() const {
+        return speciesConstructors.size();
+    }
+
+    decltype(std::views::keys(OrganismFactory::speciesConstructors))  OrganismFactory::registeredSpecies() {
+        return std::views::keys(speciesConstructors);
+    }
 }
