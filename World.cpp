@@ -150,4 +150,59 @@ namespace fen::fenworld {
     const organism::OrganismFactory &World::getFact() const {
         return fact;
     }
+
+     World World::deserialize(std::istream& is, std::shared_ptr<AbstractLogger> logger, organism::OrganismFactory&& factory) {
+        int newWidth = 0, newHeight = 0, requiredWorldParameters = 3;
+        std::mt19937 newRng;
+        while(requiredWorldParameters > 0) {
+            std::string directive;
+            is >> directive;
+            if (directive == "width") {
+                requiredWorldParameters--;
+                is >> newWidth;
+            }
+
+            if (directive == "height") {
+                requiredWorldParameters--;
+                is >> newHeight;
+            }
+
+            if (directive == "rng") {
+                requiredWorldParameters--;
+                is >> newRng;
+            }
+
+            if (directive == "organism") {
+                throw std::runtime_error("can't add organism before world init");
+            }
+        }
+        World world = World(newWidth, newHeight, std::move(newRng), std::move(logger), std::move(factory));
+        world.deserializeOrganisms(is);
+
+        return world;
+    }
+
+    void World::deserializeOrganisms(std::istream& is) {
+        while (!is.eof()) {
+            std::string directive;
+            is >> directive;
+            if (directive != "organism") continue;
+            std::string species;
+            is >> species;
+            auto maybeOrg = getFact().createUnitializedOrganism(species, *this);
+            if (!maybeOrg) {
+                std::stringstream ss;
+                ss << "unrecognized species " << species << "in save file!";
+                log(LogLevel::ERROR, ss.str());
+                continue;
+            }
+
+
+            std::string line;
+            std::getline(is, line);
+            std::stringstream lss = std::stringstream(line);
+            maybeOrg.value()->deserialize(lss);
+            registerOrganism(*maybeOrg);
+        }
+    }
 }

@@ -58,16 +58,10 @@ namespace fen::fenworld::organism {
         this->position = position;
     }
 
-    void Organism::serialize(std::ostream &os) {
-        os << initiative << " " << strength << " " << age << " " << position.x() << " " << position.y() << " ";
-        os << returnPosition.x() << " " << returnPosition.y() << std::endl;
-    }
-
     int Organism::compareByMoveOrder(const Organism *a, const Organism *b) {
         return a->getInitiative() > b->getInitiative() || (
                    a->getInitiative() == b->getInitiative() && a->getAge() > b->getAge());
     }
-
 
     std::optional<XYCoords> Organism::getPossibleChildSpace() {
         auto pos = world.adjacentSquares({getX(), getY()});
@@ -79,6 +73,7 @@ namespace fen::fenworld::organism {
         }
         return world.getRng().randomFromVec(pos);
     }
+
 
     bool Organism::isValid() const {
         return valid;
@@ -107,5 +102,18 @@ namespace fen::fenworld::organism {
             throw std::runtime_error("makeChild tried to create unregistered organism species");
         }
         return *org;
+    }
+
+    void Organism::serialize(std::ostream &os) {
+        os << initiative << " " << strength << " " << age << " " << position.x() << " " << position.y() << " ";
+        os << returnPosition.x() << " " << returnPosition.y() << std::endl;
+    }
+
+    void Organism::deserialize(std::istream &is) {
+        int x, y, rx, ry;
+        is >> initiative >> strength >> age >> x >> y >> rx >> ry;
+        position = {x, y};
+        returnPosition = {rx, ry};
+        valid = true;
     }
 }

@@ -71,6 +71,8 @@ namespace fen::fenworld::organism {
 
         virtual void serialize(std::ostream& os);
 
+        virtual void deserialize(std::istream& is);
+
         static int compareByMoveOrder(const Organism* a, const Organism* b);
     };
 

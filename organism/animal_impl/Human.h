@@ -39,6 +39,8 @@ namespace fen::fenworld::organism {
         void action(WorldAction action) override;
 
         void serialize(std::ostream &os) override;
+
+        void deserialize(std::istream& is) override;
     };
 
 }

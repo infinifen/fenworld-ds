@@ -1,4 +1,5 @@
 #include <iostream>
+#include <sstream>
 #include "World.h"
 #include "organism/OrganismFactory.h"
 #include "organism/animal_impl/Antelope.h"
@@ -35,7 +36,8 @@ int main() {
     REG_SPECIES("plant.guarana", Guarana);
     REG_SPECIES("plant.hogweed", Hogweed);
     REG_SPECIES("plant.nightshade", Nightshade);
-    auto world = std::make_shared<World>(24, 24, std::mt19937(12622312984239), std::move(logger), std::move(fact)); // NOLINT(*-msc51-cpp)
+    auto fact2 = organism::OrganismFactory(fact);
+    auto world = std::make_shared<World>(24, 24, std::mt19937(12622312984239), logger, std::move(fact)); // NOLINT(*-msc51-cpp)
     new organism::Sheep({0, 0}, 0, *world);
     new organism::Sheep({0, 1}, 0, *world);
     new organism::Wolf({0, 2}, 0, *world);
@@ -56,8 +58,12 @@ int main() {
     new organism::Nightshade({7, 6}, 0, *world);
     new organism::Hogweed({6, 5}, 0, *world);
     new organism::Human({8, 8}, 0, *world);
+    std::stringstream ss;
     world->serialize(std::cout);
-    auto renderer = std::make_unique<render::WorldRenderer>(world);
+    world->serialize(ss);
+    auto world2 = World::deserialize(ss, logger, std::move(fact2));
+    auto world2ptr = std::make_shared<World>(std::move(world2));
+    auto renderer = std::make_unique<render::WorldRenderer>(world2ptr);
     renderer->setup();
     for (;;) {
         if (!renderer->act()) break;

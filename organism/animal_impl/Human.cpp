@@ -3,6 +3,7 @@
 //
 
 #include "Human.h"
+#include <iostream>
 
 namespace fen::fenworld::organism {
     int Human::getMinStrength() const {
@@ -88,5 +89,13 @@ namespace fen::fenworld::organism {
     void Human::serialize(std::ostream &os) {
         os << initiative << " " << strength << " " << age << " " << position.x() << " " << position.y() << " ";
         os << returnPosition.x() << " " << returnPosition.y() << " " << abilityCooldown << std::endl;
+    }
+
+    void Human::deserialize(std::istream &is) {
+        int x, y, rx, ry;
+        is >> initiative >> strength >> age >> x >> y >> rx >> ry >> abilityCooldown;
+        position = {x, y};
+        returnPosition = {rx, ry};
+        valid = true;
     }
 }

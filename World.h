@@ -35,17 +35,14 @@ namespace fen::fenworld {
         RngUtil<std::mt19937> rng;
         std::shared_ptr<AbstractLogger> logger;
         organism::OrganismFactory fact;
-    public:
-        const organism::OrganismFactory &getFact() const;
+        void deserializeOrganisms(std::istream& is);
 
-    public:
-        std::shared_ptr<AbstractLogger> getLogger() const;
-
-    private:
         void processDeadOrganisms();
         void log(LogLevel lvl, const std::string& msg);
 
     public:
+        const organism::OrganismFactory &getFact() const;
+        std::shared_ptr<AbstractLogger> getLogger() const;
         World(int width, int height, std::mt19937&& rng, std::shared_ptr<AbstractLogger> logger, organism::OrganismFactory&& fact);
         World() = delete;
 
@@ -76,6 +73,8 @@ namespace fen::fenworld {
         void findAndResolveCollision(organism::Organism * animal);
 
         void serialize(std::ostream& os);
+
+        static World deserialize(std::istream& is, std::shared_ptr<AbstractLogger> logger, organism::OrganismFactory&& factory);
     };
 } // fenworld
 
