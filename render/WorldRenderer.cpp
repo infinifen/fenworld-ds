@@ -55,6 +55,7 @@ namespace fen::fenworld::render {
         world = newWorld;
         file.close();
         statusMessage = "loaded";
+        alive = true;
     }
 
     void WorldRenderer::doCommand() {
