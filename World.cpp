@@ -11,6 +11,7 @@
 #include <functional>
 #include <sstream>
 #include <utility>
+#include <nds/interrupts.h>
 
 #include "LogLevel.h"
 #include "XYCoords.h"

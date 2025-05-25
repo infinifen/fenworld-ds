@@ -26,7 +26,7 @@ namespace fen::fenworld::organism {
     }
 
     std::string Human::name() {
-        return getenv("USER");
+        return "Human";
     }
 
     std::string Human::getSpecies() const {
@@ -38,6 +38,7 @@ namespace fen::fenworld::organism {
     }
 
     Organism * Human::makeChild(XYCoords pos) {
+        return nullptr;
         // throw std::runtime_error("Human cannot have children");
     }
 
