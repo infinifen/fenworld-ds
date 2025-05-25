@@ -50,9 +50,9 @@ namespace fen::fenworld::organism {
     }
 
     void Organism::moveTo(XYCoords position) {
-        // std::stringstream ss;
-        // ss << name() << " moving: " << getPosition() << " -> " << position;
-        // world.organismLog(LogLevel::INFO, this, ss.str());
+        std::stringstream ss;
+        ss << name() << " moving: " << getPosition() << " -> " << position;
+        world.organismLog(LogLevel::INFO, this, ss.str());
 
         this->returnPosition = this->position;
         this->position = position;

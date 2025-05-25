@@ -144,9 +144,9 @@ namespace fen::fenworld {
     }
 
     void World::kill(organism::Organism &organism) {
-        // std::stringstream ss;
-        // ss << "Killing " << organism.name() << " at " << organism.getPosition() << ", aged " << organism.getAge();
-        // log(LogLevel::INFO, ss.str());
+        std::stringstream ss;
+        ss << "Killing " << organism.name() << " at " << organism.getPosition() << ", aged " << organism.getAge();
+        log(LogLevel::INFO, ss.str());
         deadOrganisms.push_back(&organism);
         organisms.erase(std::ranges::find(organisms, &organism));
     }
@@ -154,10 +154,10 @@ namespace fen::fenworld {
     void World::findAndResolveCollision(organism::Organism *animal) {
         auto defendingOrganism = findAt(animal->getPosition(), [&](auto o) { return o != animal; });
         if (defendingOrganism) {
-            // std::stringstream ss;
-            // ss << "Collision [atk: " << animal->name() << ", def: " << defendingOrganism.value()->name() <<
-            //         "] detected at " << animal->getPosition();
-            // log(LogLevel::INFO, ss.str());
+            std::stringstream ss;
+            ss << "Collision [atk: " << animal->name() << ", def: " << defendingOrganism.value()->name() <<
+                    "] detected at " << animal->getPosition();
+            log(LogLevel::INFO, ss.str());
             defendingOrganism.value()->onCollide(*animal);
         }
     }
@@ -246,9 +246,9 @@ namespace fen::fenworld {
             is >> species;
             auto maybeOrg = getFact().createUnitializedOrganism(species, *this);
             if (!maybeOrg) {
-                // std::stringstream ss;
-                // ss << "unrecognized species " << species << "in save file!";
-                // log(LogLevel::ERROR, ss.str());
+                std::stringstream ss;
+                ss << "unrecognized species " << species << "in save file!";
+                log(LogLevel::ERROR, ss.str());
                 continue;
             }
 
