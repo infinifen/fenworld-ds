@@ -11,26 +11,16 @@
 
 #include "organism/OrganismFactory.h"
 
-template <typename RNG>
 class RngUtil {
-    RNG rng;
 public:
-    RNG& getRng() {
-        return rng;
-    }
-
-    explicit RngUtil(RNG rng)
-        : rng(std::move(rng)) {
-    }
-
     template <typename TI>
     TI randomFromVec(std::vector<TI>& vec) {
-        auto idx = std::uniform_int_distribution<>(0, vec.size() - 1)(rng);
+        int idx = rand() % vec.size();
         return vec[idx];
     }
 
     bool roll(float chance) {
-        return std::uniform_real_distribution<float>(0, 1)(rng) < chance;
+        return (rand() % 1000) < (int) (chance * 1000);
     }
 };
 

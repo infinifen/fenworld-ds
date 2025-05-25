@@ -47,9 +47,9 @@ namespace fen::fenworld::organism {
                 return;
             }
 
-            std::stringstream ss;
-            ss << name() << " spawning child at " << childPosition.value();
-            world.organismLog(LogLevel::INFO, this, ss.str());
+            // std::stringstream ss;
+            // ss << name() << " spawning child at " << childPosition.value();
+            // world.organismLog(LogLevel::INFO, this, ss.str());
 
             makeChild(childPosition.value());
         } else {

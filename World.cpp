@@ -17,14 +17,14 @@
 #include "organism/animal_impl/Human.h"
 
 namespace fen::fenworld {
-    World::World(int width, int height, std::mt19937 &&rng, std::shared_ptr<AbstractLogger> &logger,
+    World::World(int width, int height, std::shared_ptr<AbstractLogger> &logger,
                  organism::OrganismFactory &&fact)
-        : width(width), height(height), rng(rng), fact(fact) {
+        : width(width), height(height), rng(), fact(fact) {
         this->organisms = std::vector<organism::Organism *>();
         this->logger = logger;
     }
 
-    World::World(World &&other) noexcept: width(other.width), height(other.height), rng(RngUtil<std::mt19937>(other.rng.getRng())),
+    World::World(World &&other) noexcept: width(other.width), height(other.height), rng(RngUtil(other.rng)),
                                           logger(std::move(other.logger)), fact(std::move(other.fact)),
                                           organisms(std::move(other.organisms)), deadOrganisms(std::move(other.deadOrganisms))
     {
@@ -66,7 +66,7 @@ namespace fen::fenworld {
         return height;
     }
 
-    RngUtil<std::mt19937> &World::getRng() {
+    RngUtil &World::getRng() {
         return rng;
     }
 
@@ -95,14 +95,21 @@ namespace fen::fenworld {
         // copy the organism vector as the original can get changed during iteration due to new organisms being added
         auto organismsCopy = std::vector(organisms);
         for (auto organism: organismsCopy) {
-            if (deadOrganisms.contains(organism)) {
+            bool dead = false;
+            for (auto deadOrg : deadOrganisms) {
+                if (organism == deadOrg) {
+                    dead = true;
+                    break;
+                }
+            }
+            if (dead) {
                 // this organism is already dead; don't do anything with it
                 log(LogLevel::DEBUG, "ignoring dead organism");
                 continue;
             }
-            std::stringstream ss;
-            ss << organism->name() << " at " << organism->getPosition() << " is acting now";
-            log(LogLevel::INFO, ss.str());
+            // std::stringstream ss;
+            // ss << organism->name() << " at " << organism->getPosition() << " is acting now";
+            // log(LogLevel::INFO, ss.str());
             organism->action(action);
         }
         log(LogLevel::DEBUG, "processing dead organisms");
@@ -130,7 +137,7 @@ namespace fen::fenworld {
 
     void World::registerOrganism(organism::Organism *org) {
         if (!org->isValid()) {
-            throw std::runtime_error("uninitialized organism passed to registerOrganism");
+            // throw std::runtime_error("uninitialized organism passed to registerOrganism");
         }
         this->organisms.push_back(org);
     }
@@ -139,7 +146,7 @@ namespace fen::fenworld {
         std::stringstream ss;
         ss << "Killing " << organism.name() << " at " << organism.getPosition() << ", aged " << organism.getAge();
         log(LogLevel::INFO, ss.str());
-        deadOrganisms.insert(&organism);
+        deadOrganisms.push_back(&organism);
         organisms.erase(std::ranges::find(organisms, &organism));
     }
 
@@ -159,15 +166,20 @@ namespace fen::fenworld {
             delete organism;
         }
         organisms.clear();
-        std::set<XYCoords> freeSquares;
+        std::vector<XYCoords> freeSquares;
         for (int i = 0; i < this->width; i++) {
             for (int j = 0; j < this->height; j++) {
-                freeSquares.insert({i, j});
+                freeSquares.push_back({i, j});
             }
         }
         int squaresToFill = width * height * fillFactor;
         std::vector<XYCoords> randomSquares;
-        std::ranges::sample(freeSquares, std::back_inserter(randomSquares), squaresToFill, rng.getRng());
+        for (int i = 0; i < squaresToFill; i++) {
+            auto squareIdx = rand() % freeSquares.size();
+            auto xy = freeSquares[squareIdx];
+            freeSquares.erase(freeSquares.begin() + squareIdx);
+            randomSquares.push_back(xy);
+        }
         // reserve last square for human
         for (auto xy: randomSquares | std::views::take(randomSquares.size() - 1)) {
             auto species = randomSpecies();
@@ -177,7 +189,6 @@ namespace fen::fenworld {
     }
 
     void World::serialize(std::ostream &os) {
-        os << "rng " << rng.getRng() << std::endl;
         os << "width " << width << std::endl << "height " << height << std::endl;
         for (auto organism: organisms) {
             os << "organism " << organism->getSpecies() << std::endl;
@@ -211,16 +222,11 @@ namespace fen::fenworld {
                 is >> newHeight;
             }
 
-            if (directive == "rng") {
-                requiredWorldParameters--;
-                is >> newRng;
-            }
-
             if (directive == "organism") {
-                throw std::runtime_error("can't add organism before world init");
+                // throw std::runtime_error("can't add organism before world init");
             }
         }
-        auto world = std::make_shared<World>(newWidth, newHeight, std::move(newRng), logger, std::move(factory));
+        auto world = std::make_shared<World>(newWidth, newHeight, logger, std::move(factory));
         world->deserializeOrganisms(is);
 
         return world;

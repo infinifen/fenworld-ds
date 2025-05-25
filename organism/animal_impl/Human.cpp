@@ -38,7 +38,7 @@ namespace fen::fenworld::organism {
     }
 
     Organism * Human::makeChild(XYCoords pos) {
-        throw std::runtime_error("Human cannot have children");
+        // throw std::runtime_error("Human cannot have children");
     }
 
     int Human::getStrength() const {

@@ -29,10 +29,10 @@ namespace fen::fenworld {
 namespace fen::fenworld {
     class World {
         std::vector<organism::Organism *> organisms;
-        std::set<organism::Organism *> deadOrganisms;
+        std::vector<organism::Organism *> deadOrganisms;
         int width;
         int height;
-        RngUtil<std::mt19937> rng;
+        RngUtil rng;
         std::shared_ptr<AbstractLogger> logger;
         organism::OrganismFactory fact;
         void deserializeOrganisms(std::istream& is);
@@ -43,7 +43,7 @@ namespace fen::fenworld {
     public:
         const organism::OrganismFactory &getFact() const;
         std::shared_ptr<AbstractLogger> getLogger() const;
-        World(int width, int height, std::mt19937&& rng, std::shared_ptr<AbstractLogger>& logger, organism::OrganismFactory&& fact);
+        World(int width, int height, std::shared_ptr<AbstractLogger>& logger, organism::OrganismFactory&& fact);
 
         // World(const World &other);
 
@@ -57,7 +57,7 @@ namespace fen::fenworld {
 
         int getHeight() const;
 
-        RngUtil<std::mt19937>& getRng();
+        RngUtil& getRng();
 
         std::optional<organism::Organism *> findAt(XYCoords xy);
 

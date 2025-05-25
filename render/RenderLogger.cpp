@@ -21,17 +21,17 @@ namespace fen::fenworld::render {
     }
 
     void RenderLogger::worldLog(LogLevel level, const std::string &message) {
-        std::stringstream ss;
-        ss << "[" << level << "]  " << message;
-        logs.push_back(std::move(ss.str()));
-        roundLogs.push_back(std::move(ss.str()));
+        // std::stringstream ss;
+        // ss << "[" << level << "]  " << message;
+        // logs.push_back(std::move(ss.str()));
+        // roundLogs.push_back(std::move(ss.str()));
     }
 
     void RenderLogger::organismLog(LogLevel level, organism::Organism *organism, const std::string &message) {
-        std::stringstream ss;
-        std::string orgName = organism ? organism->name() : "???";
-        ss << "[" << level << "] (" << orgName << ") " << message;
-        logs.push_back(std::move(ss.str()));
-        roundLogs.push_back(std::move(ss.str()));
+        // std::stringstream ss;
+        // std::string orgName = organism ? organism->name() : "???";
+        // ss << "[" << level << "] (" << orgName << ") " << message;
+        // logs.push_back(std::move(ss.str()));
+        // roundLogs.push_back(std::move(ss.str()));
     }
 }

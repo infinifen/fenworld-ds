@@ -50,9 +50,9 @@ namespace fen::fenworld::organism {
     }
 
     void Organism::moveTo(XYCoords position) {
-        std::stringstream ss;
-        ss << name() << " moving: " << getPosition() << " -> " << position;
-        world.organismLog(LogLevel::INFO, this, ss.str());
+        // std::stringstream ss;
+        // ss << name() << " moving: " << getPosition() << " -> " << position;
+        // world.organismLog(LogLevel::INFO, this, ss.str());
 
         this->returnPosition = this->position;
         this->position = position;
@@ -99,7 +99,7 @@ namespace fen::fenworld::organism {
     Organism *Organism::makeChild(XYCoords pos) {
         auto org = world.getFact().createOrganism(getSpecies(), pos, 0, world);
         if (!org) {
-            throw std::runtime_error("makeChild tried to create unregistered organism species");
+            // throw std::runtime_error("makeChild tried to create unregistered organism species");
         }
         return *org;
     }
