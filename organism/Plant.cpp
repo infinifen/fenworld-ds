@@ -29,9 +29,9 @@ namespace fen::fenworld::organism {
             world.organismLog(LogLevel::WARNING, this, "No possible seed space found, no plant will be spawned!");
             return;
         }
-        ss.str("");
-        ss << name() << " spawning plant at " << newPlantSpace.value();
-        world.organismLog(LogLevel::INFO, this, ss.str());
+        // ss.str("");
+        // ss << name() << " spawning plant at " << newPlantSpace.value();
+        // world.organismLog(LogLevel::INFO, this, ss.str());
 
         makeChild(newPlantSpace.value());
     }
