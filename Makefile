@@ -14,4 +14,7 @@ NAME		:= fenworld-ds
 GAME_TITLE	:= Fenworld DS
 GAME_SUBTITLE	:= the thing but now on ds
 
+GFXDIRS	:= graphics
+DEFINES := -DNO_CLION_INCLUDES
+
 include Makefile_base

@@ -4,6 +4,7 @@
 #include <nds.h>
 #undef ARM9
 
+#include "WorldViewScreen.h"
 #include "fenworld-cpp/organism/OrganismFactory.h"
 #include "fenworld-cpp/World.h"
 #include "fenworld-cpp/organism/animal_impl/Antelope.h"
@@ -19,14 +20,20 @@
 #include "fenworld-cpp/organism/plant_impl/Guarana.h"
 #include "fenworld-cpp/render/RenderLogger.h"
 
+// these includes are only for clion autocompletion; this define gets set in the actual makefile
+#ifndef NO_CLION_INCLUDES
+#include "../build/fenworld-ds/graphics/organismtiles.h"
+#endif
+
 using namespace fen::fenworld;
 
 #define REG_SPECIES(ID, CLASS) fact.registerSpecies(ID, [](auto& world) { return new organism::CLASS(world); }, \
                                                         [](auto xy, auto age, auto& world) { return new organism::CLASS(xy, age, world); }, true);
 
 [[noreturn]] int main() {
-    consoleDemoInit();
+    auto console = consoleDemoInit();
     auto fact = organism::OrganismFactory();
+
     REG_SPECIES("animal.antelope", Antelope);
     REG_SPECIES("animal.sheep", Sheep);
     REG_SPECIES("animal.fox", Fox);
@@ -41,22 +48,41 @@ using namespace fen::fenworld;
                          [](auto xy, auto age, auto &world) { return new organism::Human(xy, age, world); }, false);
 
     std::shared_ptr<AbstractLogger> logger = std::make_shared<render::RenderLogger>();
-    auto world = std::make_shared<World>(24, 24, logger, std::move(fact)); // NOLINT(*-msc51-cpp)
+    auto world = std::make_shared<World>(16, 12, logger, std::move(fact)); // NOLINT(*-msc51-cpp)
 
     world->randomize(0.1);
     int rounds = 0;
+
+    videoSetMode(MODE_5_2D);
+
+    fen::fenworldds::WorldViewScreen screen = fen::fenworldds::WorldViewScreen(world, logger);
+    screen.setup();
     while (true) {
+        screen.act();
+    }
+
+    while (true) {
+        uint32_t down;
         do {
             scanKeys();
+            down = keysDown();
             swiWaitForVBlank();
-        } while (! (keysDown() & KEY_A));
+        } while (! (down & KEY_A));
         rounds++;
         world->doRound(WorldAction::NONE);
         printf("\x1b[2J");
         printf("rounds: %d\n", rounds);
-        render::RenderLogger* rl = (render::RenderLogger*) logger.get();
+        auto* rl = (render::RenderLogger*) logger.get();
         for (auto& msg: rl->getRoundLogs()) {
             printf("%s\n", msg.c_str());
+        }
+        if (down & KEY_B) {
+            int bgId = console->bgId;
+            u16* bgMap = bgGetMapPtr(bgId);
+            printf("%p", bgMap);
+            for (int i = 0; i < 32; i++) {
+                bgMap[i] = 19;
+            }
         }
     }
 }
