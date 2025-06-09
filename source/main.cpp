@@ -4,6 +4,7 @@
 #include <nds.h>
 #undef ARM9
 
+#include "NdsLogger.h"
 #include "WorldViewScreen.h"
 #include "fenworld-cpp/organism/OrganismFactory.h"
 #include "fenworld-cpp/World.h"
@@ -47,7 +48,7 @@ using namespace fen::fenworld;
     fact.registerSpecies("animal.human", [](auto &world) { return new organism::Human(world); },
                          [](auto xy, auto age, auto &world) { return new organism::Human(xy, age, world); }, false);
 
-    std::shared_ptr<AbstractLogger> logger = std::make_shared<render::RenderLogger>();
+    std::shared_ptr<AbstractLogger> logger = std::make_shared<fen::fenworldds::NdsLogger>();
     auto world = std::make_shared<World>(16, 12, logger, std::move(fact)); // NOLINT(*-msc51-cpp)
 
     world->randomize(0.1);

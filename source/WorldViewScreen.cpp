@@ -6,9 +6,11 @@
 #include "WorldViewScreen.h"
 #include <nds.h>
 
+#include "NdsLogger.h"
 #include "organismtiles.h"
 
 namespace fen::fenworldds {
+
     void WorldViewScreen::clearMap() {
         dmaFillHalfWords(0, bgGetMapPtr(bgId), bgWidthTiles * bgWidthTiles);
     }
@@ -36,7 +38,7 @@ namespace fen::fenworldds {
     }
 
     WorldViewScreen::WorldViewScreen(std::shared_ptr<World> world, std::shared_ptr<AbstractLogger> logger)
-        : world(world), logger(logger), bgId(0), xViewOffset(0), yViewOffset(0), currentAction(WorldAction::NONE) {
+        : world(world), logger(logger), bgId(0), xViewOffset(0), yViewOffset(0), currentAction(WorldAction::NONE), logOffset(0) {
         if (speciesToTileIndex.empty()) {
             speciesToTileIndex.insert({
                 {"animal.human", OrganismTiles::HUMAN},
@@ -125,16 +127,34 @@ namespace fen::fenworldds {
 
     }
 
+    void WorldViewScreen::updateLogOffset(bool& needsRedraw, u16 down) {
+        if (down & KEY_UP) {
+            if (logOffset > 0) {
+                needsRedraw = true;
+                logOffset--;
+            }
+        }
+
+        if (down & KEY_DOWN) {
+            needsRedraw = true;
+            logOffset++;
+        }
+    }
+
     void WorldViewScreen::act() {
         bool needsRedraw = false;
+        bool logNeedsRedraw = false;
         swiWaitForVBlank();
 
         scanKeys();
         u16 held = keysHeld();
         u16 down = keysDown();
 
+
         if (held & KEY_Y) {
             updateViewOffset(needsRedraw, down);
+        } else if (held & KEY_L) {
+            updateLogOffset(logNeedsRedraw, down);
         } else {
             updateWorldAction(down);
         }
@@ -154,7 +174,21 @@ namespace fen::fenworldds {
             drawOrganisms();
         }
 
-        // bgGetMapPtr(bgId)[1] = temp;
-        printf("\x1b[2Jxoff=%d yoff=%d", xViewOffset, yViewOffset);
+        if (needsRedraw || logNeedsRedraw) {
+            NdsLogger* logger = (NdsLogger*) world->getLogger().get();
+            printf("\x1b[c");
+            auto iter = logger->getLogs().rbegin() + logOffset;
+
+            for (int i = 0; i < 24; i++) {
+                if (iter >= logger->getLogs().rend()) {
+                    return;
+                }
+                auto& message = *iter;
+                printf("%s\n", message.c_str());
+                ++iter;
+            }
+        }
+
+
     }
 }

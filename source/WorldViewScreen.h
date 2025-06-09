@@ -40,6 +40,7 @@ namespace fen::fenworldds {
         int bgId;
         int xViewOffset;
         int yViewOffset;
+        int logOffset;
         WorldAction currentAction;
         const int bgWidthTiles = 512 / 8;
 
@@ -50,6 +51,8 @@ namespace fen::fenworldds {
         void updateViewOffset(bool &needsRedraw, u16 down);
 
         void updateWorldAction(u16 down);
+
+        void updateLogOffset(bool &needsRedraw, u16 down);
 
     public:
         WorldViewScreen(std::shared_ptr<World> world, std::shared_ptr<AbstractLogger> logger);
