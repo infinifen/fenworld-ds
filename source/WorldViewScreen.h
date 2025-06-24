@@ -34,6 +34,7 @@ namespace fen::fenworldds {
             NIGHTSHADE = 40,
             HOGWEED = 44
         };
+
         std::shared_ptr<World> world;
         std::shared_ptr<AbstractLogger> logger;
         std::map<std::string, OrganismTiles> speciesToTileIndex;

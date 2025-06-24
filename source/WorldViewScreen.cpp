@@ -188,7 +188,5 @@ namespace fen::fenworldds {
                 ++iter;
             }
         }
-
-
     }
 }
